@@ -8,13 +8,15 @@
 
 ## Şu An
 
-**Faz 1 · Adım 1 — Tasarım sistemi temeli**
+**Beklemede — Faz 1 · Adım 0'dan devam edilecek.** (Son güncelleme: 2026-08-08)
 
-`app/globals.css` içine Tailwind v4 `@theme` tokenları, Geist → Montserrat geçişi (`latin-ext` ile), `app/layout.tsx` içinde `lang="tr"` + gerçek metadata.
+Faz 0 kapandı: kurallar, ilerleme takibi ve park sistemi kuruldu, iki commit ile GitHub'a push edildi (`8001d3f`). Kod tarafında henüz değişiklik yok — `app/` hâlâ create-next-app boilerplate'i.
 
-Öncesinde **Adım 0**: `node_modules/next/dist/docs/` altından App Router, metadata, `next/font` ve dinamik route bölümleri okunacak.
+**Devam edilecek yer — Adım 0:** `node_modules/next/dist/docs/` altından App Router, Metadata API, `next/font/google` ve `generateStaticParams` bölümleri okunacak. Bu sürüm eğitim verisinden farklı, varsayımla ilerlenmeyecek.
 
-**Sonraki:** Adım 2 — `SiteUst` (üst bar + sticky header + mega menü) ve `SiteAlt` (footer) bileşenleri.
+**Ardından Adım 1:** `app/globals.css` içine Tailwind v4 `@theme` tokenları, Geist → Montserrat geçişi (`latin` + `latin-ext`), `app/layout.tsx` içinde `lang="tr"` + gerçek metadata.
+
+**Sonraki:** Adım 2 — `SiteUst` (üst bar + sticky header + mega menü) ve `SiteAlt` (footer).
 
 Adımların tamamı ve ilerleme işaretleri → **`PROGRESS.md`**
 
@@ -33,7 +35,12 @@ Format:
 **Etiketler:** `ÖN YÜZ` · `VERİ` · `İÇERİK` · `ALTYAPI` · `SEO`
 **Öncelik:** `P1` bu fazı bloke ediyor · `P2` bu fazda yapılmalı · `P3` olsa güzel
 
-*(Kuyruk şu an boş. `/park <fikir>` ile ekle.)*
+- [ ] 2026-08-08 · [ALTYAPI] · P3 — Satır sonlarını `.gitattributes` ile sabitle
+      Dosya: `.gitattributes` (henüz yok, kök dizin)
+      Bağlam: İlk push sırasında Git her dosya için "LF will be replaced by CRLF"
+      uyarısı verdi. Windows'ta zararsız, ama başka bir makineden veya CI'dan
+      katkı gelirse tüm dosyalar sahte "değişmiş" görünür. Çözüm tek satır:
+      `* text=auto eol=lf`. Tek geliştirici olduğumuz sürece acil değil.
 
 ---
 

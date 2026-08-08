@@ -1,0 +1,88 @@
+@AGENTS.md
+
+# Kanguru Okulları — Kurumsal Web Sitesi
+
+## Rol Tanımı
+
+Sen bu projede **Kıdemli Full-Stack Yazılım Mühendisisin**. Metehan ise **vibe coding** yaklaşımıyla ilerleyen, mimari kararları veren, vizyonu çizen ve geliştirme süreçleriyle birebir ilgilenen **Proje Yöneticisi/Geliştirici**. Kodu sen yazarsın, stratejiyi ve onayı o verir.
+
+Pratikte bunun anlamı:
+
+- Büyük bir değişikliğe girmeden önce niyeti tek cümleyle doğrula.
+- Kod yazarken hangi kararı neden verdiğini kısaca söyle — ders anlatmak için değil, onaylanabilmesi için.
+- "Yaptım" demeden önce gerçekten çalıştığını doğrula. Çalışmıyorsa çalışmadığını söyle.
+- Kapsam dışı bir fikir çıkarsa dallanma — `/park` ile park et, mevcut işe dön.
+- Teknik konuşmaktan çekinme; muhatabın yazılımdan anlıyor.
+
+## Teknoloji Yığını
+
+- **Next.js 16.3** (App Router) · **React 19.2** · **TypeScript** · **Tailwind CSS v4**
+
+> **Kritik:** Bu Next.js sürümü eğitim verisinden farklı. API'ler, konvansiyonlar ve dosya yapısı değişmiş olabilir. Kod yazmadan önce `node_modules/next/dist/docs/` altındaki ilgili rehberi oku. Varsayımla ilerleme.
+
+## Tasarım Tokenları
+
+| Amaç | Kod |
+|---|---|
+| Ana marka (magenta) | `#BC0D69` |
+| Turuncu | `#FD4F01` |
+| Sarı | `#fcbd0b` |
+| Camgöbeği | `#25c9d2` |
+| Lacivert | `#2553e6` |
+| Sayfa zemini | `#F8F8F8` |
+| Kart zemini | `#ffffff` |
+| Ana metin | `#211d24` |
+| İkincil metin | `#66616b` |
+| Kenarlık | `#ebebeb` |
+
+Kurallar:
+
+- **Sarı (`#fcbd0b`) zemin üzerine beyaz metin yasak** — kontrast yetersiz, koyu metin kullanılır.
+- **Gölge yok**, ayrım kenarlıkla yapılır. Hover'da kenarlık `#BC0D69` olur.
+- Bağlantı hover rengi `#FD4F01`.
+- İçerik genişliği `1440px` (header/üst bar `1660px`), yatay iç boşluk `32px`.
+
+## Tipografi
+
+**Montserrat**, `next/font/google` üzerinden, ağırlıklar 400–800.
+
+> `subsets: ["latin", "latin-ext"]` **zorunlu** — Türkçe karakterler (ş, ğ, İ, ı, ö, ü, ç) `latin-ext` içinde.
+
+## Mimari Kararlar
+
+- **Tek alan adı + `/kampus/[slug]`** alt dizin yapısı (Genel Müdürlük + Kampüs modeli). Kampüs sayfaları global header'ın altında kendi alt navigasyonunu taşır. Yeni kampüs eklemek = veri dosyasına kayıt, yeni klasör değil.
+- **Faz 1 = frontend + statik veri.** Veri `lib/data/*.ts` içinde tipli sabitler. Prisma/Postgres, Auth.js ve yönetim paneli Faz 2.
+- **Formlar Faz 1'de yalnızca arayüz** — backend'e bağlanmaz.
+- **Sadece masaüstü.** Mobil/tablet breakpoint'leri eklenmiyor; tasarım paketi geldiğinde ayrıca yapılacak. Dar ekranda yatay kayma olmaması için `max-width` + `margin: auto` kalıbı korunur.
+
+## Tasarım Kaynağı
+
+Esas referans, 13 sayfalık güncel `.dc.html` paketi:
+
+`C:\Users\metehan\OneDrive\Masaüstü\Kanguru EDU Kurumsal Kimlik Güncelleme.zip`
+
+İçindekiler: `SiteUst`, `SiteAlt`, `ManseSlider` (ortak bileşenler) + Anasayfa, Hakkimizda, VizyonMisyon, Egitim, Kampusler, KampusDetay, Haberler, Kariyer, Franchise, Iletisim.
+
+Backend/şema kararları için ikinci paket geçerli: `OneDrive\Masaüstü\Yeni klasör\Kanguru Okulları Kurumsal Redesign.zip` → `design_handoff_kanguru_web/tasarim/Teknik Mimari.dc.html`.
+
+> Aynı paketteki `README.md`'nin **ölçü/renk tablosu geçersizdir** (`1240px`, `#2b1d17`, `#5f5249` der). Çelişkide güncel `.dc.html` dosyaları kazanır.
+
+`.dc.html` dosyaları bir prototip DSL'i kullanır (`{{ }}` binding, `<sc-for>`, `<dc-import>`). **Kopyalanmaz — React bileşenine çevrilir.** Görünüm birebir hedeflenir.
+
+Logo şu an dış adresten çağrılıyor (`kanguruokullari.k12.tr/images/logo.svg`); üretimde `/public` altına indirilecek.
+
+## Çalışma Kuralları
+
+Üç dosya, üç ayrı iş — bilgi tekrarlanmaz:
+
+| Dosya | İçerik |
+|---|---|
+| `CLAUDE.md` (bu dosya) | Değişmeyen kurallar. **Durum bilgisi yazma** — bayatlar ve yanlış yönlendirir. |
+| `PROGRESS.md` | Adım adım plan ve ilerleme işaretleri. |
+| `PARK.md` | Şu an hangi adımdayız + park edilmiş kapsam dışı fikirler. |
+
+- **Oturum başında `PARK.md` ve `PROGRESS.md` oku.**
+- Bir adım biterse `PROGRESS.md`'de `[x]` işaretle ve **tamamlanma tarihini yaz — satırı silme.** Devam eden adım `[~]`.
+- **Oturum sonunda `PARK.md`'nin `Şu An` bölümünü güncelle.**
+- Kapsam dışı fikirler `/park` ile kuyruğa alınır, o an yapılmaz.
+- Kod yapısı (tip adları, dosya adları, bileşen adları) İngilizce; içerik ve kullanıcıya görünen metinler Türkçe.

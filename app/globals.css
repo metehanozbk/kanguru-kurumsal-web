@@ -14,13 +14,23 @@
   --color-yellow: #fcbd0b;
   --color-cyan: #25c9d2;
   --color-navy: #2553e6;
+  --color-red: #ff443a;
+
+  /* Tasarım paketinden gelen ek tonlar (README token tablosunda yok) */
+  --color-gold: #e6a600; /* menü/footer hover ve vurgu */
+  --color-brand-deep: #8f0a50; /* açılır menü zemini */
+  --color-brand-soft: #a51a5f; /* footer zemini */
+  --color-ink-navy: #17224e; /* footer alt şeridi, sosyal daireler */
 
   /* Yüzeyler ve metin */
   --color-surface: #f8f8f8;
   --color-card: #ffffff;
   --color-ink: #211d24;
   --color-muted: #66616b;
+  --color-faint: #8f8a94; /* tarih, yer tutucu notu */
   --color-line: #ebebeb;
+  --color-line-soft: #e2dfe5; /* çip ve sayfalama kenarlığı */
+  --color-placeholder: #f1f0f2; /* görsel yer tutucu zemini */
 
   /* İçerik genişlikleri → max-w-content, max-w-wide */
   --container-content: 1440px;
@@ -44,8 +54,9 @@
     font-family: var(--font-sans);
   }
 
-  /* Bağlantı hover rengi turuncu (CLAUDE.md). Bileşenler
-     `hover:text-*` ile bunu ezebilir. */
+  /* Genel bağlantı hover rengi marka magentası — güncel tasarım paketindeki
+     sayfa CSS'i (`a:hover { color: #BC0D69 }`) esas alındı. Menü ve footer
+     altın (`text-gold`) kullanır, bunu `hover:text-*` ile ezerler. */
   a {
     color: inherit;
     text-decoration: none;
@@ -53,7 +64,7 @@
   }
 
   a:hover {
-    color: var(--color-orange);
+    color: var(--color-brand);
   }
 }
 
@@ -64,11 +75,21 @@
 /* Görsel yer tutucu — tasarım paketi gelene kadar boş alanları doldurur.
    Kullanım: <div className="ph aspect-video" /> */
 @utility ph {
-  background-color: var(--color-line);
+  background-color: var(--color-placeholder);
   background-image: repeating-linear-gradient(
-    45deg,
-    transparent 0 10px,
-    color-mix(in srgb, var(--color-muted) 12%, transparent) 10px 20px
+    135deg,
+    rgb(33 29 36 / 0.07) 0 8px,
+    rgb(33 29 36 / 0) 8px 16px
   );
+}
+
+/* Kart hover'ında kenarlığın markaya dönmesi (CLAUDE.md › gölge yok). */
+@utility kart {
+  background-color: var(--color-card);
   border: 1px solid var(--color-line);
+  transition: border-color 150ms ease;
+
+  &:hover {
+    border-color: var(--color-brand);
+  }
 }

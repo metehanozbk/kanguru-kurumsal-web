@@ -95,3 +95,10 @@ Logo şu an dış adresten çağrılıyor (`kanguruokullari.k12.tr/images/logo.s
 - **Oturum sonunda `PARK.md`'nin `Şu An` bölümünü güncelle.**
 - Kapsam dışı fikirler `/park` ile kuyruğa alınır, o an yapılmaz.
 - Kod yapısı (tip adları, dosya adları, bileşen adları) İngilizce; içerik ve kullanıcıya görünen metinler Türkçe.
+
+### Commit kuralları
+
+- **Anlamlı bir bütün tamamlandığında commit at** — oturum sonunu bekleme. Bir bileşen ailesi bitti, bir sayfa ayağa kalktı, bir katman tamamlandı: commit zamanı. Onay isteme, at.
+- **Commit mesajları Türkçe.** Konvansiyonel önek (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`) korunur, gövde Türkçe yazılır.
+- Başlık ne yapıldığını, gövde **neden** yapıldığını anlatır.
+- Biten iş doğrudan `main`'e gider; dal veya PR açılmaz.

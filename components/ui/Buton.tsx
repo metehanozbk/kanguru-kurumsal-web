@@ -2,12 +2,19 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
 const TABAN =
-  "inline-block rounded-md px-[26px] py-[15px] text-[13.5px] font-bold transition-opacity";
+  "inline-block rounded-md border px-[26px] py-[15px] text-[13.5px] font-bold transition-colors duration-[400ms] ease-in-out";
 
+/**
+ * Hover'da opaklık değil **renk** değişir — canlı sitedeki `.main-btn:hover`
+ * kuralı zemini ve kenarlığı birlikte magentaya (`#9e1f63`) çeviriyor.
+ * Kenarlık taban sınıfta duruyor ki geçiş sırasında kutu boyutu oynamasın.
+ */
 const TONLAR = {
-  altin: "bg-gold text-white hover:text-white hover:opacity-90",
-  marka: "bg-brand text-white hover:text-white hover:opacity-90",
-  beyaz: "bg-card text-brand hover:text-brand hover:opacity-90",
+  altin:
+    "border-gold bg-gold text-white hover:border-brand-soft hover:bg-brand-soft hover:text-white",
+  marka: "border-brand bg-brand text-white hover:border-gold hover:bg-gold hover:text-white",
+  beyaz:
+    "border-card bg-card text-brand hover:border-brand-soft hover:bg-brand-soft hover:text-white",
 } as const;
 
 type Ton = keyof typeof TONLAR;

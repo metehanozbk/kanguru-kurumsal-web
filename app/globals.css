@@ -41,7 +41,8 @@
 /* next/font çalışma zamanında bir CSS değişkeni üretir; `inline` olmadan
    Tailwind değişkeni değerlendirmeden kendi token'ına sarar. */
 @theme inline {
-  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
 }
 
 /* ---------------------------------------------------------------------------
@@ -53,6 +54,24 @@
     background-color: var(--color-surface);
     color: var(--color-ink);
     font-family: var(--font-sans);
+  }
+
+  /* İki fontlu düzenin tek kuralı: **başlık ve kalın metin Montserrat, gerisi
+     Roboto.** Canlı sitede ayrım böyle işliyor.
+
+     Kural buraya yazıldı çünkü başlık görünümlü elemanlarımızın çoğu `<span>`;
+     yalnızca `h1`–`h6` seçmek onları kaçırırdı, 77 ayrı yere sınıf eklemek ise
+     kuralı koda dağıtırdı. Yeni bir kalın eleman eklendiğinde kendiliğinden
+     doğru fontu alır.
+
+     `font-semibold` bilerek dışarıda: onu tarih, tür ve form notu gibi küçük
+     meta etiketlerinde kullanıyoruz ve canlıda o etiketler Roboto.
+
+     `@layer base` içinde durduğu için `font-sans` gibi bir yardımcı sınıfla
+     istendiğinde ezilebilir. */
+  :is(h1, h2, h3, h4, h5, h6),
+  :is(.font-bold, .font-extrabold) {
+    font-family: var(--font-display);
   }
 
   /* Genel bağlantı hover rengi marka magentası — güncel tasarım paketindeki

@@ -1,18 +1,27 @@
 import type { Metadata } from "next";
-import { Montserrat } from "next/font/google";
+import { Montserrat, Roboto } from "next/font/google";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SabitAksiyonlar } from "@/components/layout/SabitAksiyonlar";
 import "./globals.css";
 
 /**
- * Montserrat variable font olduğu için `weight` verilmiyor — tam eksen (100–900)
- * geliyor, tasarımın kullandığı 400–800 aralığı bunun içinde.
+ * İki font — canlı sitedeki düzen: başlıklar, menü ve butonlar **Montserrat**,
+ * gövde metinleri **Roboto**.
  *
- * `latin-ext` zorunlu: Türkçe karakterler (ş, ğ, İ, ı, ö, ü, ç) o alt kümede.
+ * İkisi de variable font olduğu için `weight` verilmiyor; tam eksen geliyor.
+ *
+ * `latin-ext` her ikisinde de zorunlu: Türkçe karakterler (ş, ğ, İ, ı, ö, ü, ç)
+ * o alt kümede.
  */
 const montserrat = Montserrat({
   variable: "--font-montserrat",
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+});
+
+const roboto = Roboto({
+  variable: "--font-roboto",
   subsets: ["latin", "latin-ext"],
   display: "swap",
 });
@@ -34,7 +43,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="tr" className={`${montserrat.variable} h-full antialiased`}>
+    <html lang="tr" className={`${montserrat.variable} ${roboto.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <SiteHeader />
         <main className="flex-1">{children}</main>

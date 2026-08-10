@@ -63,9 +63,19 @@ Kurallar:
 
 ## Tipografi
 
-**Montserrat**, `next/font/google` üzerinden, ağırlıklar 400–800.
+İki font, `next/font/google` üzerinden — canlı sitedeki düzen:
 
-> `subsets: ["latin", "latin-ext"]` **zorunlu** — Türkçe karakterler (ş, ğ, İ, ı, ö, ü, ç) `latin-ext` içinde.
+| Kullanım | Font | Token |
+|---|---|---|
+| Başlıklar, menü, butonlar, kalın metinler | **Montserrat** | `font-display` |
+| Gövde metni, paragraflar, özetler, üst bar | **Roboto** | `font-sans` (varsayılan) |
+
+Ayrım tek kuralla kuruluyor (`globals.css` taban katmanı): `h1`–`h6` ve
+`font-bold` / `font-extrabold` taşıyan her eleman Montserrat alır, gerisi Roboto.
+`font-semibold` bilerek dışarıda — onu tarih, tür ve form notu gibi küçük meta
+etiketlerinde kullanıyoruz, canlıda o etiketler Roboto.
+
+> `subsets: ["latin", "latin-ext"]` **her iki fontta da zorunlu** — Türkçe karakterler (ş, ğ, İ, ı, ö, ü, ç) `latin-ext` içinde.
 
 ## Mimari Kararlar
 

@@ -8,17 +8,29 @@
 
 ## Şu An
 
-**Faz 1 · Adım 0'dan devam edilecek.** (Son güncelleme: 2026-08-10)
+**Faz 1 · Adım 1 bitti, sıradaki Adım 2 (ortak kabuk).** (Son güncelleme: 2026-08-10)
 
-Faz 0 kapandı. Araya **Faz 2'nin veri katmanı iskeleti** girdi: `Teknik Mimari` dokümanı paylaşıldığında şema önden yazıldı ki Faz 1'de `lib/data/*.ts` içine gelecek statik sabitler aynı modelden türesin ve Faz 2'ye geçişte veri modeli yeniden yazılmasın. Yazılanlar: `prisma/schema.prisma`, `prisma.config.ts`, `lib/db.ts`, `.env.example`.
+Adım 0 doğrulaması yapıldı (App Router, Metadata API, `next/font/google`).
+`generateStaticParams` ve `next/image` bölümleri sıraları geldiğinde okunacak.
 
-**Bilinçli olarak yapılmayanlar:** göç çalıştırılmadı, Auth.js ve S3 bağlanmadı. `.env` yok — Postgres parolasını Metehan girecek. `app/` hâlâ create-next-app boilerplate'i.
+Adım 1 tamamlandı: tasarım tokenları, Montserrat, `lang="tr"` + metadata, `.ph`
+yardımcısı. `app/page.tsx` şu an **geçici bir doğrulama sayfası** — Adım 4'te
+gerçek Anasayfa yerine geçecek, kalıcı sanılmasın.
 
-**Devam edilecek yer — Adım 0:** `node_modules/next/dist/docs/` altından App Router, Metadata API, `next/font/google` ve `generateStaticParams` bölümleri okunacak. Bu sürüm eğitim verisinden farklı, varsayımla ilerlenmeyecek.
+**Sıradaki — Adım 2:** logonun `/public` altına indirilmesi, `TopBar`,
+`SiteHeader`, `MegaMenu`, `SiteFooter` ve kabuğun `app/layout.tsx`'e bağlanması.
 
-**Ardından Adım 1:** `app/globals.css` içine Tailwind v4 `@theme` tokenları, Geist → Montserrat geçişi (`latin` + `latin-ext`), `app/layout.tsx` içinde `lang="tr"` + gerçek metadata.
+---
 
-**Sonraki:** Adım 2 — `SiteUst` (üst bar + sticky header + mega menü) ve `SiteAlt` (footer).
+### Faz 2'den bekleyen tek şey
+
+Veri katmanı iskeleti Faz 1'in arasına sıkıştırıldı (şema, `prisma.config.ts`,
+`lib/db.ts`, `.env.example`) — böylece Faz 1'de yazılacak `lib/data/*.ts`
+sabitleri aynı modelden türeyecek.
+
+**Metehan'ı bekleyen:** `.env` doldurulup `kanguru_dev` veritabanının açılması.
+O yapılana kadar göç (`prisma migrate dev`) çalıştırılmıyor; Auth.js ve S3 de
+sıraya girmedi.
 
 Adımların tamamı ve ilerleme işaretleri → **`PROGRESS.md`**
 

@@ -31,23 +31,35 @@ Projenin adım adım planı ve ilerleme durumu.
 
 ### Adım 0 — Next.js 16 dokümantasyon doğrulaması
 
-- [ ] `node_modules/next/dist/docs/01-app` — App Router yapısı ve konvansiyonlar
-- [ ] Metadata API (`generateMetadata`, `Metadata` tipi)
-- [ ] `next/font/google` kullanımı
-- [ ] Dinamik route + `generateStaticParams` (kampüs sayfaları için)
-- [ ] `next/image` — yer tutucu ve gerçek görsel stratejisi
+- [x] `node_modules/next/dist/docs/01-app` — App Router yapısı ve konvansiyonlar — 2026-08-10
+- [x] Metadata API (`generateMetadata`, `Metadata` tipi) — 2026-08-10
+- [x] `next/font/google` kullanımı — 2026-08-10
+- [ ] Dinamik route + `generateStaticParams` (kampüs sayfaları için) — Adım 4'te okunacak
+- [ ] `next/image` — yer tutucu ve gerçek görsel stratejisi — Adım 5'te okunacak
+
+> Doğrulanan: `LayoutProps<"/">` global tipi Next 16'da hazır geliyor (elle prop
+> tipi yazılmıyor). Variable font'larda `weight` verilmez, tam eksen gelir.
 
 > Bu sürüm eğitim verisinden farklı; varsayımla ilerlemek yerine doğrulanacak.
 
 ### Adım 1 — Tasarım sistemi temeli
 
-- [ ] `app/globals.css` — Tailwind v4 `@theme` blokları ile token tanımı
+- [x] `app/globals.css` — Tailwind v4 `@theme` blokları ile token tanımı
       (`--color-brand #BC0D69`, `--color-ink #211d24`, `--color-muted #66616b`,
-      `--color-line #ebebeb`, `--color-surface #F8F8F8`, ikincil renkler)
-- [ ] Dark mode bloğunun kaldırılması (kurumsal site tek temalı)
-- [ ] Geist → **Montserrat** geçişi (`next/font/google`, 400–800, `latin` + `latin-ext`)
-- [ ] `.ph` çizgili görsel yer tutucu yardımcı sınıfı
-- [ ] `app/layout.tsx` — `lang="tr"`, gerçek metadata, boilerplate temizliği
+      `--color-line #ebebeb`, `--color-surface #F8F8F8`, ikincil renkler) — 2026-08-10
+      + `--container-content 1440px` / `--container-wide 1660px` → `max-w-content`, `max-w-wide`
+- [x] Dark mode bloğunun kaldırılması (kurumsal site tek temalı) — 2026-08-10
+- [x] Geist → **Montserrat** geçişi (`next/font/google`, 400–800, `latin` + `latin-ext`) — 2026-08-10
+- [x] `.ph` çizgili görsel yer tutucu yardımcı sınıfı (`@utility ph`) — 2026-08-10
+- [x] `app/layout.tsx` — `lang="tr"`, gerçek metadata, boilerplate temizliği — 2026-08-10
+
+> `app/page.tsx` şu an **geçici bir token doğrulama sayfası**. Adım 4'te gerçek
+> Anasayfa yerine geçecek.
+>
+> Tarayıcıda ölçülerek doğrulandı: Montserrat yüklü, `lang="tr"`, zemin `#F8F8F8`,
+> metin `#211d24`, `max-w-content` 1440px, yatay iç boşluk 32px, kart hover
+> kenarlığı `#BC0D69`, bağlantı hover `#FD4F01`, sarı zeminde koyu metin,
+> dar ekranda yatay kayma yok.
 
 ### Adım 2 — Ortak kabuk
 

@@ -1,26 +1,74 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ---------------------------------------------------------------------------
+   Tasarım tokenları — kaynak: CLAUDE.md › Tasarım Tokenları
+
+   Kurumsal site tek temalı; dark mode bloğu bilinçli olarak yok.
+   Ayrım gölgeyle değil kenarlıkla yapılır.
+--------------------------------------------------------------------------- */
+
+@theme {
+  /* Marka renkleri */
+  --color-brand: #bc0d69;
+  --color-orange: #fd4f01;
+  --color-yellow: #fcbd0b;
+  --color-cyan: #25c9d2;
+  --color-navy: #2553e6;
+
+  /* Yüzeyler ve metin */
+  --color-surface: #f8f8f8;
+  --color-card: #ffffff;
+  --color-ink: #211d24;
+  --color-muted: #66616b;
+  --color-line: #ebebeb;
+
+  /* İçerik genişlikleri → max-w-content, max-w-wide */
+  --container-content: 1440px;
+  --container-wide: 1660px;
 }
 
+/* next/font çalışma zamanında bir CSS değişkeni üretir; `inline` olmadan
+   Tailwind değişkeni değerlendirmeden kendi token'ına sarar. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ---------------------------------------------------------------------------
+   Temel katman
+--------------------------------------------------------------------------- */
+
+@layer base {
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  /* Bağlantı hover rengi turuncu (CLAUDE.md). Bileşenler
+     `hover:text-*` ile bunu ezebilir. */
+  a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 150ms ease;
+  }
+
+  a:hover {
+    color: var(--color-orange);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ---------------------------------------------------------------------------
+   Yardımcılar
+--------------------------------------------------------------------------- */
+
+/* Görsel yer tutucu — tasarım paketi gelene kadar boş alanları doldurur.
+   Kullanım: <div className="ph aspect-video" /> */
+@utility ph {
+  background-color: var(--color-line);
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent 0 10px,
+    color-mix(in srgb, var(--color-muted) 12%, transparent) 10px 20px
+  );
+  border: 1px solid var(--color-line);
 }

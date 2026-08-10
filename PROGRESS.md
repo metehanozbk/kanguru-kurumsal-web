@@ -136,6 +136,8 @@ Paylaşılan parçalar (`SectionLabel`, `Button`, `Card`, `Chip`, `PlaceholderIm
       - [x] Dekoratif öğrenci grubu, favicon, OG görseli, footer ajans logosu — 2026-08-10
 - [x] Canlı sitedeki animasyon efektleri (kart hover zoom, yapışkan header,
       yukarı çık düğmesi, hızlı bağlantı renk geçişi) — 2026-08-10
+- [x] Ortak kabuk canlıya hizalandı: üst bar, header, açılır menü konumu,
+      footer; `/neden-kanguru` + `/basarilarimiz` eklendi — 2026-08-10
       - [ ] Kampüs, galeri, eğitim, kariyer, franchise sayfalarındaki yer tutucular
             *(canlı sitede karşılığı yok — kurumdan fotoğraf bekliyor)*
 - [ ] Görsel karşılaştırma: tarayıcı önizlemesi bu oturumda çalışmadı, sayfalar

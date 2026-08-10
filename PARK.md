@@ -42,6 +42,13 @@ Header yapışma animasyonu, yukarı çık düğmesinin scroll'la belirmesi ve h
 bağlantı kutularının renk geçişi eklendi. Canlıdaki `animate.css` + `wow.js`
 ölü kod olduğu için alınmadı; preloader da canlıda kapalı.
 
+**Ortak kabuk canlıya hizalandı.** Üst bar, header (yükseklik, logo, menü
+aralığı/tipografi/renk, arama konumu), açılır menünün başlangıç noktası ve
+footer canlı siteyle ölçülerek eşitlendi. Üç token canlıya çekildi:
+footer `#9e1f63`, koyu lacivert `#021d3a`, açılır menü `#80034d`.
+Menü canlıdaki yedi başlığa indi; `KADEMELER` EĞİTİM'in altına taşındı,
+yerine `/neden-kanguru` (+ `/basarilarimiz`) açıldı — toplam 37 route.
+
 **Sıradaki iş — kalan 12 sayfanın `.dc.html` ile karşılaştırılması.** Ekran
 görüntüsü alınamıyor (Browser paneli görünür değilken sayfa kare üretmiyor,
 lazy-load da tetiklenmiyor), bu yüzden karşılaştırma DOM/hesaplanmış CSS

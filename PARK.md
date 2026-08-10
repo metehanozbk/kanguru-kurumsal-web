@@ -36,6 +36,12 @@ alınmadı — projede inline SVG seti var.
 Karara bağlananlar: video bölümü zemini paket lehine düz lacivert kaldı
 (canlıdaki `bg-1.jpg` kullanılmadı); uydurma 7 içerikte yer tutucu korundu.
 
+**Animasyonlar da canlı siteden alındı.** Kart hover dili paketin
+`translateY(-4px)`'inden canlının görsel zoom'una çevrildi (bilinçli sapma).
+Header yapışma animasyonu, yukarı çık düğmesinin scroll'la belirmesi ve hızlı
+bağlantı kutularının renk geçişi eklendi. Canlıdaki `animate.css` + `wow.js`
+ölü kod olduğu için alınmadı; preloader da canlıda kapalı.
+
 **Sıradaki iş — kalan 12 sayfanın `.dc.html` ile karşılaştırılması.** Ekran
 görüntüsü alınamıyor (Browser paneli görünür değilken sayfa kare üretmiyor,
 lazy-load da tetiklenmiyor), bu yüzden karşılaştırma DOM/hesaplanmış CSS

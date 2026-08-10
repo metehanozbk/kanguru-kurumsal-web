@@ -6,6 +6,17 @@ import { FOOTER_MENU } from "@/lib/data/navigasyon";
 import { icerikler } from "@/lib/data/icerikler";
 
 /**
+ * "Son Haber ve Duyurular" ve "Menü" kolonlarındaki liste bağlantıları.
+ *
+ * Hover'da satır bir bütün olarak 6px sağa kayar ve metin altına döner. Kayma
+ * `translate` ile yapıldığı için ok ile metin arasındaki hiza bozulmaz —
+ * `margin`/`padding` ile yapılsaydı ok yerinde kalır, metin kayardı.
+ * `transition-all` hem rengi hem konumu aynı eğriyle yumuşatır.
+ */
+const LISTE_BAGLANTISI =
+  "flex items-baseline gap-2.5 text-white transition-all duration-300 ease-in-out hover:translate-x-1.5 hover:text-gold";
+
+/**
  * Site altı — ölçüler canlı siteden alındı.
  *
  * Kolonlar eşit değil: 370 / 270 / 170 / 270 px, aralarında 30px boşluk.
@@ -55,7 +66,7 @@ export function SiteFooter() {
               <Link
                 key={i.slug}
                 href={i.tur === "Haber" ? "/haberler" : "/duyurular"}
-                className="flex items-baseline gap-2.5 text-white hover:text-gold"
+                className={LISTE_BAGLANTISI}
               >
                 <span className="shrink-0 text-amber">›</span>
                 {i.baslik}
@@ -72,7 +83,7 @@ export function SiteFooter() {
               <Link
                 key={m.ad}
                 href={m.href}
-                className="flex items-baseline gap-2.5 text-white hover:text-gold"
+                className={LISTE_BAGLANTISI}
               >
                 <span className="shrink-0 text-amber">›</span>
                 {m.ad}

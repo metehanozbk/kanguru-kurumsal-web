@@ -101,7 +101,7 @@ export default function Anasayfa() {
                 <Link
                   key={e.baslik}
                   href="/haberler"
-                  className="grid grid-cols-[96px_1fr] items-start gap-5 border-b border-[#f0eef1] pb-5"
+                  className="group grid grid-cols-[96px_1fr] items-start gap-5 border-b border-[#f0eef1] pb-5"
                 >
                   <KartGorseli
                     gorsel={e.gorsel}
@@ -115,7 +115,7 @@ export default function Anasayfa() {
                       <span className="text-gold">{tarihiBicimle(e.tarih)}</span>
                       <span>Kanguru Okulları</span>
                     </span>
-                    <span className="mb-[5px] block text-[16.5px] font-extrabold tracking-[.02em] text-brand">
+                    <span className="mb-[5px] block text-[16.5px] font-extrabold tracking-[.02em] text-brand transition-colors duration-[400ms] ease-linear group-hover:text-amber">
                       {e.baslik}
                     </span>
                     <span className="block text-[13px] leading-[1.6] text-faint">{e.ozet}</span>

@@ -1,0 +1,20 @@
+# Satır sonları depoda her zaman LF.
+# Windows'ta çalışırken çalışma kopyasında da LF tutulur — böylece "LF will be
+# replaced by CRLF" uyarısı kalkar ve başka bir makineden/CI'dan katkı geldiğinde
+# dosyalar sahte "değişmiş" görünmez.
+* text=auto eol=lf
+
+# İkili dosyalar: Git bunlara dokunmasın.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.avif binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.pdf binary
+*.zip binary

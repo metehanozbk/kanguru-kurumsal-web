@@ -27,13 +27,22 @@ Karara bağlanan iki nokta: otomatik geçiş **6 sn** (canlıdaki 10 sn değil) 
 manşet görsellerine **koyu katman uygulanmıyor** (canlıda %40 var, ama
 görsellerin yazısı içine gömülü geliyor).
 
-**Sıradaki iş — kalan 12 sayfanın `.dc.html` ile karşılaştırılması.** Ekran
-görüntüsü alınamıyor (Browser paneli görünür değilken sayfa kare üretmiyor),
-bu yüzden karşılaştırma DOM/hesaplanmış CSS ölçümüyle yapılıyor — bu yöntem
-slider'da işe yaradı.
+**Görseller yerine oturdu.** Canlı sitenin görsel seti
+(`OneDrive\Masaüstü\Yeni klasör\Yeni klasör (2)\images`) incelendi ve projeye
+alındı: 10 manşet, 4 kademe kartı, 6 haber/duyuru, 3 etkinlik, dekoratif öğrenci
+grubu, favicon, OG görseli, footer ajans logosu. Üst bar/WhatsApp PNG ikonları
+alınmadı — projede inline SVG seti var.
 
-Ardından: gerçek fotoğraflar geldiğinde yer tutucuların `next/image` ile
-değişmesi.
+Karara bağlananlar: video bölümü zemini paket lehine düz lacivert kaldı
+(canlıdaki `bg-1.jpg` kullanılmadı); uydurma 7 içerikte yer tutucu korundu.
+
+**Sıradaki iş — kalan 12 sayfanın `.dc.html` ile karşılaştırılması.** Ekran
+görüntüsü alınamıyor (Browser paneli görünür değilken sayfa kare üretmiyor,
+lazy-load da tetiklenmiyor), bu yüzden karşılaştırma DOM/hesaplanmış CSS
+ölçümüyle yapılıyor — bu yöntem slider ve dekor hizalamasında işe yaradı.
+
+Kampüs, galeri, eğitim, kariyer ve franchise sayfalarındaki yer tutucuların
+canlı sitede karşılığı yok; kurumdan fotoğraf gelmesini bekliyor.
 
 ---
 

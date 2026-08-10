@@ -130,7 +130,12 @@ Paylaşılan parçalar (`SectionLabel`, `Button`, `Card`, `Chip`, `PlaceholderIm
       - [ ] Diğer 12 sayfanın `.dc.html` ile karşılaştırılması
 - [x] `npm run build` + `npm run lint` temiz — 2026-08-10
 - [x] Metadata/başlıklar her sayfada doğru (15 route curl ile doğrulandı) — 2026-08-10
-- [ ] Gerçek fotoğraflar geldiğinde yer tutucuların `next/image` ile değişmesi
+- [~] Gerçek fotoğraflar geldiğinde yer tutucuların `next/image` ile değişmesi
+      - [x] 10 manşet görseli (1920×640) + 4 kademe kartı — 2026-08-10
+      - [x] 6 haber/duyuru + 3 etkinlik görseli, `KartGorseli` ortak bileşeni — 2026-08-10
+      - [x] Dekoratif öğrenci grubu, favicon, OG görseli, footer ajans logosu — 2026-08-10
+      - [ ] Kampüs, galeri, eğitim, kariyer, franchise sayfalarındaki yer tutucular
+            *(canlı sitede karşılığı yok — kurumdan fotoğraf bekliyor)*
 - [ ] Görsel karşılaştırma: tarayıcı önizlemesi bu oturumda çalışmadı, sayfalar
       HTML düzeyinde doğrulandı — piksel karşılaştırması yapılmadı
 

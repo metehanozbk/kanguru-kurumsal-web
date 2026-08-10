@@ -18,10 +18,19 @@ içerikleri tasarım paketine göre yazıldı. `next build` ve `eslint` temiz;
 `/kademe/[slug]` iki bağımsız route ailesi, ilişki tek yönlü türetiliyor.
 Mega menü her iki listeyi ayrı ayrı veriden çekiyor.
 
-**Sıradaki iş — görsel sadakat turu.** Tarayıcı önizlemesi bu oturumda
-çalışmadı (port çakışması + izin kontrolü), bu yüzden sayfalar yalnızca HTML
-düzeyinde doğrulandı. `.dc.html` dosyalarıyla yan yana piksel karşılaştırması
-yapılmadı — bir sonraki oturumun ilk işi bu.
+**Görsel sadakat turu başladı.** Anasayfa canlı site
+(`kanguruokullari.k12.tr`) ve tasarım paketiyle karşılaştırıldı: bölüm sırası
+birebir uyuyor, tek fark manşet slider'daydı ve paket lehine düzeltildi
+(nokta göstergesi kaldırıldı, çıplak `‹ ›` oklar, magenta yer tutucu, 550ms).
+
+Karara bağlanan iki nokta: otomatik geçiş **6 sn** (canlıdaki 10 sn değil) ve
+manşet görsellerine **koyu katman uygulanmıyor** (canlıda %40 var, ama
+görsellerin yazısı içine gömülü geliyor).
+
+**Sıradaki iş — kalan 12 sayfanın `.dc.html` ile karşılaştırılması.** Ekran
+görüntüsü alınamıyor (Browser paneli görünür değilken sayfa kare üretmiyor),
+bu yüzden karşılaştırma DOM/hesaplanmış CSS ölçümüyle yapılıyor — bu yöntem
+slider'da işe yaradı.
 
 Ardından: gerçek fotoğraflar geldiğinde yer tutucuların `next/image` ile
 değişmesi.

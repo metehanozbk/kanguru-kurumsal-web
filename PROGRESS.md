@@ -124,6 +124,10 @@ Paylaşılan parçalar (`SectionLabel`, `Button`, `Card`, `Chip`, `PlaceholderIm
 ### Faz 1 kapanış
 
 - [~] Tüm sayfalarda tasarıma sadakat kontrolü (tarayıcıda `.dc.html` ile yan yana)
+      - [x] Anasayfa bölüm sırası canlı site + paketle karşılaştırıldı, uyumlu — 2026-08-10
+      - [x] Manşet slider paketle hizalandı: nokta kaldırıldı, çıplak `‹ ›` oklar,
+            magenta yer tutucu, 550ms geçiş — 2026-08-10
+      - [ ] Diğer 12 sayfanın `.dc.html` ile karşılaştırılması
 - [x] `npm run build` + `npm run lint` temiz — 2026-08-10
 - [x] Metadata/başlıklar her sayfada doğru (15 route curl ile doğrulandı) — 2026-08-10
 - [ ] Gerçek fotoğraflar geldiğinde yer tutucuların `next/image` ile değişmesi

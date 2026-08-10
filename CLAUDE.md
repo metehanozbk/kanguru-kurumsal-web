@@ -46,7 +46,12 @@ Veri katmanı (Faz 2): **PostgreSQL 18** · **Prisma 7.9** · Auth.js + TOTP · 
 
 Kurallar:
 
-Ek tonlar (güncel pakette var, README'de yok): altın `#e6a600` (menü/footer hover, buton), açılır menü zemini `#8f0a50`, footer zemini `#a51a5f`, koyu lacivert `#17224e`, kırmızı `#ff443a`, hızlı bağlantı turuncusu `#f5921e`, çip kenarlığı `#e2dfe5`, soluk metin `#8f8a94`, yer tutucu `#f1f0f2`.
+Ek tonlar (güncel pakette var, README'de yok): altın `#e6a600` (menü/footer hover, buton), açılır menü zemini `#8f0a50`, footer zemini `#9e1f63`, koyu lacivert `#021d3a`, kırmızı `#ff443a`, hızlı bağlantı turuncusu `#f5921e`, çip kenarlığı `#e2dfe5`, soluk metin `#8f8a94`, yer tutucu `#f1f0f2`.
+
+> Footer zemini ve koyu lacivert **canlı siteden** alındı (paket `#a51a5f` ve
+> `#17224e` diyordu). Site altı canlıya birebir hizalandığı için token'lar da
+> oraya çekildi; koyu lacivert footer şeridi dışında sosyal dairelerde, video
+> bölümü zemininde ve yukarı çık düğmesinin hover'ında da kullanılıyor.
 
 Kurallar:
 

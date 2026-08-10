@@ -5,25 +5,33 @@ import { KURUM, SOSYAL_HESAPLAR } from "@/lib/data/kurum";
 import { FOOTER_MENU } from "@/lib/data/navigasyon";
 import { icerikler } from "@/lib/data/icerikler";
 
+/**
+ * Site altı — ölçüler canlı siteden alındı.
+ *
+ * Kolonlar eşit değil: 370 / 270 / 170 / 270 px, aralarında 30px boşluk.
+ * `fr` oranları bu piksellerle birebir örtüşüyor çünkü kapsayıcı 1170px
+ * (1200px kutu − 2×15px dolgu) ve boşluklar düşüldüğünde kalan 1080px tam
+ * olarak bu dört sayının toplamı.
+ */
 export function SiteFooter() {
   const sonIcerikler = icerikler().slice(0, 8);
 
   return (
     <footer className="bg-brand-soft text-white">
-      <div className="mx-auto grid max-w-[1560px] grid-cols-[repeat(auto-fit,minmax(250px,1fr))] items-start gap-12 px-[42px] pt-[76px] pb-[66px]">
+      <div className="mx-auto grid max-w-[1200px] grid-cols-[370fr_270fr_170fr_270fr] items-start gap-x-[30px] px-[15px] pt-20 pb-[70px]">
         {/* Künye */}
         <div className="min-w-0">
           <Image
             src="/logo-light.svg"
             alt={KURUM.ad}
-            width={290}
-            height={88}
-            className="mb-[26px] block h-[88px] w-auto"
+            width={200}
+            height={89}
+            className="block h-[89px] w-auto"
           />
-          <p className="mb-[34px] max-w-[420px] text-[17px] leading-[1.95] text-pretty">
+          <p className="mt-5 max-w-[320px] text-base leading-[28px] text-pretty">
             {KURUM.aciklama}
           </p>
-          <span className="flex gap-3.5">
+          <span className="mt-5 flex gap-[19px]">
             {SOSYAL_HESAPLAR.map((s) => (
               <a
                 key={s.ad}
@@ -31,9 +39,9 @@ export function SiteFooter() {
                 aria-label={s.ad}
                 target="_blank"
                 rel="noreferrer"
-                className="flex size-11 items-center justify-center rounded-full bg-ink-navy text-white transition-colors hover:bg-gold hover:text-white"
+                className="flex size-[35px] items-center justify-center rounded-full bg-ink-navy text-white transition-colors hover:bg-gold hover:text-white"
               >
-                <Icon ad={s.ikon} size={17} />
+                <Icon ad={s.ikon} size={15} />
               </a>
             ))}
           </span>
@@ -41,15 +49,15 @@ export function SiteFooter() {
 
         {/* Son haber ve duyurular */}
         <div className="min-w-0">
-          <span className="mb-[30px] block text-[21px] font-extrabold">Son Haber ve Duyurular</span>
-          <span className="grid gap-5 text-base leading-[1.5]">
+          <h2 className="mb-[25px] text-[18px] font-bold">Son Haber ve Duyurular</h2>
+          <span className="grid text-base leading-[35px]">
             {sonIcerikler.map((i) => (
               <Link
                 key={i.slug}
                 href={i.tur === "Haber" ? "/haberler" : "/duyurular"}
                 className="flex items-baseline gap-2.5 text-white hover:text-gold"
               >
-                <span className="shrink-0 text-gold">›</span>
+                <span className="shrink-0 text-amber">›</span>
                 {i.baslik}
               </Link>
             ))}
@@ -58,15 +66,15 @@ export function SiteFooter() {
 
         {/* Menü */}
         <div className="min-w-0">
-          <span className="mb-[30px] block text-[21px] font-extrabold">Menü</span>
-          <span className="grid gap-5 text-base">
+          <h2 className="mb-[25px] text-[18px] font-bold">Menü</h2>
+          <span className="grid text-base leading-[35px]">
             {FOOTER_MENU.map((m) => (
               <Link
                 key={m.ad}
                 href={m.href}
                 className="flex items-baseline gap-2.5 text-white hover:text-gold"
               >
-                <span className="shrink-0 text-gold">›</span>
+                <span className="shrink-0 text-amber">›</span>
                 {m.ad}
               </Link>
             ))}
@@ -75,24 +83,24 @@ export function SiteFooter() {
 
         {/* İletişim */}
         <div className="min-w-0">
-          <span className="mb-[30px] block text-[21px] font-extrabold">İletişim</span>
-          <span className="grid gap-6 text-[17px] leading-[1.7] break-words">
-            <span className="grid grid-cols-[32px_1fr] items-start gap-3.5">
-              <Icon ad="konum" size={18} className="text-gold" />
+          <h2 className="mb-[25px] text-[18px] font-bold">İletişim</h2>
+          <span className="grid gap-2.5 text-base leading-6 break-words">
+            <span className="grid grid-cols-[30px_1fr] items-start gap-2.5">
+              <Icon ad="konum" size={18} className="text-amber" />
               <span>{KURUM.adres}</span>
             </span>
             <a
               href={KURUM.telefonHref}
-              className="grid grid-cols-[32px_1fr] items-center gap-3.5 text-white hover:text-gold"
+              className="grid grid-cols-[30px_1fr] items-center gap-2.5 text-white hover:text-gold"
             >
-              <Icon ad="telefon" size={18} className="text-gold" />
+              <Icon ad="telefon" size={18} className="text-amber" />
               <span>{KURUM.telefon}</span>
             </a>
             <a
               href={`mailto:${KURUM.eposta}`}
-              className="grid min-w-0 grid-cols-[32px_1fr] items-center gap-3.5 text-white hover:text-gold"
+              className="grid min-w-0 grid-cols-[30px_1fr] items-center gap-2.5 text-white hover:text-gold"
             >
-              <Icon ad="eposta" size={18} className="text-gold" />
+              <Icon ad="eposta" size={18} className="text-amber" />
               <span>{KURUM.eposta}</span>
             </a>
           </span>
@@ -101,7 +109,7 @@ export function SiteFooter() {
 
       {/* Telif şeridi */}
       <div className="bg-ink-navy">
-        <div className="mx-auto flex max-w-[1560px] flex-wrap items-center justify-between gap-6 px-[42px] py-[26px] text-[17px] text-white">
+        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-6 px-[15px] pt-2.5 pb-[25px] text-base text-white">
           <span>Copyrights © {new Date().getFullYear()} {KURUM.uzunAd}.</span>
           <a
             href="https://mandalinajans.com/"
@@ -110,7 +118,7 @@ export function SiteFooter() {
             title="Mandalin Ajans"
             className="opacity-90 transition-opacity hover:opacity-100"
           >
-            <Image src="/mandalin-logo.svg" alt="Mandalin Ajans" width={132} height={41} />
+            <Image src="/mandalin-logo.svg" alt="Mandalin Ajans" width={88} height={27} />
           </a>
         </div>
       </div>

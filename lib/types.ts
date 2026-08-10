@@ -29,6 +29,8 @@ export type Kademe = {
   aksan: Aksan;
   /** Kartlarda ve mega menüde sıralama. */
   sira: number;
+  /** `public/` altındaki kart görseli. Yoksa yer tutucu gösterilir. */
+  gorsel?: string;
 };
 
 /* -------------------------------------------------------------------------- */
@@ -151,6 +153,10 @@ export type Slide = {
   /** Görsel gelene kadar yer tutucuda gösterilecek dosya notu. */
   gorselNotu: string;
   href: string;
+  /** `public/` altındaki manşet görseli (1920×640). Yoksa yer tutucu gösterilir. */
+  gorsel?: string;
+  /** Ekran okuyucu için manşetin içeriği; görsel varsa zorunlu. */
+  alt?: string;
 };
 
 export type HizliBaglanti = {

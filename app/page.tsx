@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { HaberSeridi } from "@/components/home/HaberSeridi";
 import { ManseSlider } from "@/components/home/ManseSlider";
@@ -28,10 +29,23 @@ export default function Anasayfa() {
               href={`/kademe/${k.slug}`}
               className="flex h-full flex-col overflow-hidden rounded-md bg-card shadow-[0_10px_34px_rgb(33_29_36_/_0.16)] transition-transform hover:-translate-y-1"
             >
-              <Placeholder
-                not={`${k.ad.toLocaleLowerCase("tr-TR")} öğrenci fotoğrafı — 600×720`}
-                className="min-h-[300px] flex-1"
-              />
+              {k.gorsel ? (
+                <span className="relative block min-h-[300px] flex-1">
+                  <Image
+                    src={k.gorsel}
+                    alt={`${k.ad} öğrencisi`}
+                    fill
+                    sizes="340px"
+                    className="object-cover"
+                    priority
+                  />
+                </span>
+              ) : (
+                <Placeholder
+                  not={`${k.ad.toLocaleLowerCase("tr-TR")} öğrenci fotoğrafı — 600×720`}
+                  className="min-h-[300px] flex-1"
+                />
+              )}
               <span className="flex min-h-[84px] items-center justify-center bg-brand px-3 py-4 text-center text-[17px] leading-[1.3] font-extrabold tracking-[.05em] text-white">
                 {k.ad.toLocaleUpperCase("tr-TR")}
               </span>

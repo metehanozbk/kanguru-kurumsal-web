@@ -68,16 +68,71 @@ export const VIZYON_MISYON_BLOKLARI: KurumsalBlok[] = [
   },
 ];
 
-/** Manşet slider. Görseller gelene kadar yer tutucu + dosya notu gösterilir. */
+/**
+ * Manşet slider — görseller 1920×640, yazıları görselin içine gömülü geliyor.
+ *
+ * Bu yüzden slayt üzerine HTML başlık bindirilmiyor; `alt` metni görseldeki
+ * bilgiyi ekran okuyucuya taşıyan tek kanal, boş bırakılmamalı.
+ */
 export const MANSET_SLIDELARI: Slide[] = [
-  { gorselNotu: "2026-msu-web-site.jpg — 1920×640", href: "/duyurular" },
-  { gorselNotu: "ilk-binde-web.jpg — 1920×640", href: "/haberler" },
-  { gorselNotu: "esma-nur-ertas-web.jpg — 1920×640", href: "/haberler" },
-  { gorselNotu: "eylul-web.jpg — 1920×640", href: "/haberler" },
-  { gorselNotu: "muhammed-web.jpg — 1920×640", href: "/haberler" },
-  { gorselNotu: "emrullah-web.jpg — 1920×640", href: "/haberler" },
-  { gorselNotu: "emir-web.jpg — 1920×640", href: "/haberler" },
-  { gorselNotu: "web-birinciler.jpg — 1920×640", href: "/haberler" },
-  { gorselNotu: "web-birinciler-iokbs.jpg — 1920×640", href: "/haberler" },
-  { gorselNotu: "lgs-dereceler-site.jpg — 1920×640", href: "/haberler" },
+  {
+    gorselNotu: "2026-msu-web-site.jpg — 1920×640",
+    gorsel: "/manset/2026-msu-web-site.jpg",
+    alt: "2026 MSÜ gurur tablomuz: Türkiye 99.su ve Malatya 1.si, Türkiye 138.si ve Malatya 2.si",
+    href: "/duyurular",
+  },
+  {
+    gorselNotu: "ilk-binde-web.jpg — 1920×640",
+    gorsel: "/manset/ilk-binde-web.jpg",
+    alt: "2026 YKS ilk 1000 derecelerimiz: yedi öğrencimiz Türkiye genelinde ilk bine girdi",
+    href: "/haberler",
+  },
+  {
+    gorselNotu: "esma-nur-ertas-web.jpg — 1920×640",
+    gorsel: "/manset/esma-nur-ertas-web.jpg",
+    alt: "2026 YKS: Esma Nur Ertaş, TYT Malatya 1.si ve Türkiye 41.si",
+    href: "/haberler",
+  },
+  {
+    gorselNotu: "eylul-web.jpg — 1920×640",
+    gorsel: "/manset/eylul-web.jpg",
+    alt: "2026 YKS: Eylül Gündüz, Y-DİL Malatya 1.si",
+    href: "/haberler",
+  },
+  {
+    gorselNotu: "muhammed-web.jpg — 1920×640",
+    gorsel: "/manset/muhammed-web.jpg",
+    alt: "2026 YKS: Muhammed Yıldız, AYT Türkiye 1.si",
+    href: "/haberler",
+  },
+  {
+    gorselNotu: "emrullah-web.jpg — 1920×640",
+    gorsel: "/manset/emrullah-web.jpg",
+    alt: "2026 YKS: Emrullah Boğa, Y-TYT ek puanlı yerleştirmede Türkiye 1.si",
+    href: "/haberler",
+  },
+  {
+    gorselNotu: "emir-web.jpg — 1920×640",
+    gorsel: "/manset/emir-web.jpg",
+    alt: "2026 YKS: Emir Ömer Arslan, sayısalda Malatya 1.si",
+    href: "/haberler",
+  },
+  {
+    gorselNotu: "web-birinciler.jpg — 1920×640",
+    gorsel: "/manset/web-birinciler.jpg",
+    alt: "2026 LGS Türkiye 1.si iki öğrencimiz: Yusuf Bera Demirel ve Ali Camcı",
+    href: "/haberler",
+  },
+  {
+    gorselNotu: "web-birinciler-iokbs.jpg — 1920×640",
+    gorsel: "/manset/web-birinciler-iokbs.jpg",
+    alt: "2026 İOKBS Türkiye 1.si iki öğrencimiz: Helin Topal ve Zehra Rana Şireli",
+    href: "/haberler",
+  },
+  {
+    gorselNotu: "lgs-dereceler-site.jpg — 1920×640",
+    gorsel: "/manset/lgs-dereceler-site.jpg",
+    alt: "2025 LGS gurur tablomuz: 500 tam puanla Türkiye 1.si bir öğrenci ve yüzdelik dilim başarıları",
+    href: "/haberler",
+  },
 ];

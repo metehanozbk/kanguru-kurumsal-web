@@ -15,6 +15,7 @@ export const KADEMELER: Kademe[] = [
     aralik: "3–6 yaş",
     aksan: "cyan",
     sira: 1,
+    gorsel: "/kademe/kademe-anaokulu.jpg",
     ozet:
       "Oyun temelli öğrenme, yaşam becerileri atölyeleri ve erken yaş İngilizce programıyla okula güçlü bir başlangıç.",
   },
@@ -24,6 +25,7 @@ export const KADEMELER: Kademe[] = [
     aralik: "1–4. sınıf",
     aksan: "yellow",
     sira: 2,
+    gorsel: "/kademe/kademe-ilkokul.jpg",
     ozet:
       "Okuma kültürü, temel matematik becerileri ve değerler eğitimini merkeze alan güçlü akademik temel.",
   },
@@ -33,6 +35,7 @@ export const KADEMELER: Kademe[] = [
     aralik: "5–8. sınıf",
     aksan: "brand",
     sira: 3,
+    gorsel: "/kademe/kademe-ortaokul.jpg",
     ozet:
       "LGS odaklı deneme–analiz sistemi, birebir etüt ve branş öğretmenleriyle sınav başarısına hazırlık.",
   },
@@ -42,6 +45,7 @@ export const KADEMELER: Kademe[] = [
     aralik: "9–12. sınıf",
     aksan: "orange",
     sira: 4,
+    gorsel: "/kademe/kademe-anadolu-lisesi.jpg",
     ozet:
       "YKS hazırlık programı, kariyer rehberliği ve üniversite tercih danışmanlığıyla hedefe yönelik eğitim.",
   },

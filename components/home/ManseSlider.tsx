@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Slide } from "@/lib/types";
@@ -62,7 +63,18 @@ export function ManseSlider({
           className="absolute inset-0 flex items-center justify-center bg-brand transition-opacity duration-[550ms] ease-out"
           style={{ opacity: i === aktif ? 1 : 0, pointerEvents: i === aktif ? "auto" : "none" }}
         >
-          <span className="font-mono text-xs text-white/60">{s.gorselNotu}</span>
+          {s.gorsel ? (
+            <Image
+              src={s.gorsel}
+              alt={s.alt ?? ""}
+              fill
+              sizes="100vw"
+              priority={i === 0}
+              className="object-cover object-center"
+            />
+          ) : (
+            <span className="font-mono text-xs text-white/60">{s.gorselNotu}</span>
+          )}
         </Link>
       ))}
 

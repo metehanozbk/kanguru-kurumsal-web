@@ -1,0 +1,75 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { Placeholder } from "@/components/ui/Placeholder";
+import { AKSAN_METIN } from "@/lib/renk";
+import { tarihiBicimle } from "@/lib/tarih";
+import type { Icerik } from "@/lib/types";
+
+const SAYFA_BOYU = 6;
+
+/** Haberler ve duyurular sayfalarının paylaştığı sayfalanmış kart listesi. */
+export function IcerikListesi({ icerikler }: { icerikler: Icerik[] }) {
+  const [sayfa, setSayfa] = useState(0);
+  const toplam = Math.max(1, Math.ceil(icerikler.length / SAYFA_BOYU));
+  const gorunen = icerikler.slice(sayfa * SAYFA_BOYU, sayfa * SAYFA_BOYU + SAYFA_BOYU);
+
+  return (
+    <>
+      <div className="grid grid-cols-3 gap-7">
+        {gorunen.map((i) => (
+          <Link
+            key={i.slug}
+            href={i.tur === "Haber" ? "/haberler" : "/duyurular"}
+            className="kart block overflow-hidden rounded-lg"
+          >
+            <Placeholder not="görsel — 800×560" className="h-[210px]" />
+            <span className="block px-7 pt-6 pb-7">
+              <span className="mb-3.5 flex flex-wrap gap-x-5 gap-y-2.5 text-[13px] font-semibold text-muted">
+                <span className="whitespace-nowrap">
+                  <span className="mr-[7px] text-gold">▦</span>
+                  {tarihiBicimle(i.tarih)}
+                </span>
+                <span className="whitespace-nowrap">
+                  <span className="mr-[7px] text-gold">▤</span>
+                  {i.tur}
+                </span>
+              </span>
+              <span
+                className={`mb-2.5 block text-[19px] leading-[1.35] font-extrabold tracking-[-.01em] ${AKSAN_METIN[i.aksan]}`}
+              >
+                {i.baslik}
+              </span>
+              <span className="block text-sm leading-[1.75] text-muted">{i.ozet}</span>
+            </span>
+          </Link>
+        ))}
+      </div>
+
+      {toplam > 1 && (
+        <nav aria-label="Sayfalama" className="mt-11 flex gap-2.5">
+          {Array.from({ length: toplam }, (_, i) => {
+            const aktif = i === sayfa;
+            return (
+              <button
+                key={i}
+                type="button"
+                onClick={() => setSayfa(i)}
+                aria-current={aktif ? "page" : undefined}
+                aria-label={`${i + 1}. sayfa`}
+                className={`size-11 cursor-pointer rounded-lg border text-[13px] font-bold transition-colors ${
+                  aktif
+                    ? "border-brand bg-brand text-white"
+                    : "border-line-soft bg-card text-muted hover:border-brand"
+                }`}
+              >
+                {i + 1}
+              </button>
+            );
+          })}
+        </nav>
+      )}
+    </>
+  );
+}

@@ -41,8 +41,8 @@ export default async function KampusLayout({ children, params }: LayoutProps<"/k
               {kampus.ad}
             </h1>
             <p className="mb-[26px] max-w-[480px] text-base leading-[1.7] text-pretty text-muted">
-              {kampus.sehir} {kampus.ad}; Genel Müdürlüğün belirlediği akademik model ve kalite
-              standardıyla {kademeler.length} kademede eğitim verir.
+              Genel Müdürlüğün belirlediği akademik model, rehberlik sistemi ve kalite standardıyla{" "}
+              {kademeler.length} kademede eğitim verir.
             </p>
 
             <div className="mb-[30px] flex flex-wrap gap-1.5">

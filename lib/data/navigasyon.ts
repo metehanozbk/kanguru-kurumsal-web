@@ -25,10 +25,17 @@ export const ANA_MENU: MenuOgesi[] = [
   {
     ad: "EĞİTİM",
     href: "/egitim",
-    alt: EGITIM_MODELLERI.map((m) => ({
-      ad: m.ad.toLocaleUpperCase("tr-TR"),
-      href: `/egitim#${m.slug}`,
-    })),
+    // Önce eğitim modelinin bileşenleri, ardından kademeler. Kademeler canlı
+    // sitede olmayan bir kırılım; kendi başına menü öğesiyken buraya taşındı.
+    alt: [
+      ...EGITIM_MODELLERI.map((m) => ({
+        ad: m.ad.toLocaleUpperCase("tr-TR"),
+        href: `/egitim#${m.slug}`,
+      })),
+      ...[...KADEMELER]
+        .sort((a, b) => a.sira - b.sira)
+        .map((k) => ({ ad: k.ad.toLocaleUpperCase("tr-TR"), href: `/kademe/${k.slug}` })),
+    ],
     // İkinci seviye: Yaşam Becerileri Merkezi'nin atölyeleri.
     altAlt: (yasamBecerileri?.atolyeler ?? []).map((a) => ({
       ad: a.toLocaleUpperCase("tr-TR"),
@@ -36,11 +43,9 @@ export const ANA_MENU: MenuOgesi[] = [
     })),
   },
   {
-    ad: "KADEMELER",
-    href: "/egitim",
-    alt: [...KADEMELER]
-      .sort((a, b) => a.sira - b.sira)
-      .map((k) => ({ ad: k.ad.toLocaleUpperCase("tr-TR"), href: `/kademe/${k.slug}` })),
+    ad: "NEDEN KANGURU",
+    href: "/neden-kanguru",
+    alt: [{ ad: "BAŞARILARIMIZ", href: "/neden-kanguru/basarilarimiz" }],
   },
   {
     ad: "KAMPÜS",

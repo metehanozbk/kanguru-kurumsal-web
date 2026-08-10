@@ -8,9 +8,11 @@
 
 ## Şu An
 
-**Beklemede — Faz 1 · Adım 0'dan devam edilecek.** (Son güncelleme: 2026-08-08)
+**Faz 1 · Adım 0'dan devam edilecek.** (Son güncelleme: 2026-08-10)
 
-Faz 0 kapandı: kurallar, ilerleme takibi ve park sistemi kuruldu, iki commit ile GitHub'a push edildi (`8001d3f`). Kod tarafında henüz değişiklik yok — `app/` hâlâ create-next-app boilerplate'i.
+Faz 0 kapandı. Araya **Faz 2'nin veri katmanı iskeleti** girdi: `Teknik Mimari` dokümanı paylaşıldığında şema önden yazıldı ki Faz 1'de `lib/data/*.ts` içine gelecek statik sabitler aynı modelden türesin ve Faz 2'ye geçişte veri modeli yeniden yazılmasın. Yazılanlar: `prisma/schema.prisma`, `prisma.config.ts`, `lib/db.ts`, `.env.example`.
+
+**Bilinçli olarak yapılmayanlar:** göç çalıştırılmadı, Auth.js ve S3 bağlanmadı. `.env` yok — Postgres parolasını Metehan girecek. `app/` hâlâ create-next-app boilerplate'i.
 
 **Devam edilecek yer — Adım 0:** `node_modules/next/dist/docs/` altından App Router, Metadata API, `next/font/google` ve `generateStaticParams` bölümleri okunacak. Bu sürüm eğitim verisinden farklı, varsayımla ilerlenmeyecek.
 

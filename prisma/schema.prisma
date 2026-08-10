@@ -1,0 +1,386 @@
+// Kanguru Okulları — Faz 2 veri modeli
+//
+// Kaynak: "Teknik Mimari ve Veri Modeli" (Ağustos 2026 · v1)
+// Tablo listesi PROGRESS.md → Faz 2 ile birebir.
+//
+// Prisma 7 notu: generator adı `prisma-client` (eski `prisma-client-js` değil)
+// ve `output` zorunludur. Çalışma zamanında driver adapter şarttır — lib/db.ts.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+// Prisma 7'de `url` artık burada tanımlanmaz:
+// migrate/introspect için prisma.config.ts, çalışma zamanı için lib/db.ts adapter'ı.
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------------------------------------------------------------------------
+// Enum'lar
+// ---------------------------------------------------------------------------
+
+/// Yetki katmanı. Kampüs rolleri yalnızca kendi kampüslerinin içeriğini görür.
+enum Role {
+  super_admin
+  hq_editor
+  campus_admin
+  campus_editor
+}
+
+/// İçerik akışı: taslak → onay → yayın → arşiv
+enum ContentStatus {
+  draft
+  pending_review
+  published
+  archived
+}
+
+/// Dört form: Biz Sizi Arayalım, Franchise, İletişim, Kariyer
+enum LeadType {
+  callback
+  franchise
+  contact
+  career
+}
+
+enum LeadStatus {
+  new
+  in_progress
+  closed
+}
+
+// ---------------------------------------------------------------------------
+// Kampüs
+// ---------------------------------------------------------------------------
+
+/// Genel müdürlük dışındaki her yerleşke. İçerik taşıyan modellerde
+/// `campusId == null` genel müdürlük (GM) içeriği anlamına gelir.
+model Campus {
+  id        String   @id @default(uuid()) @db.Uuid
+  /// /kampus/[slug] routing'i bu alandan beslenir
+  slug      String   @unique
+  name      String
+  city      String
+  district  String?
+  /// Kampüsler sayfasındaki bölge filtre çipleri
+  region    String?
+  address   String?
+  phone     String?
+  email     String?
+  latitude  Decimal? @db.Decimal(9, 6)
+  longitude Decimal? @db.Decimal(9, 6)
+  isActive  Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  users     User[]
+  posts     Post[]
+  pages     Page[]
+  media     Media[]
+  galleries Gallery[]
+  staff     Staff[]
+  leads     Lead[]
+
+  @@index([isActive, sortOrder])
+  @@map("campuses")
+}
+
+// ---------------------------------------------------------------------------
+// Kullanıcı ve kimlik
+//
+// Auth.js sonraki adımda bağlanacak; adapter tabloları (Account, Session,
+// VerificationToken) şemada şimdiden duruyor ki göç tek seferde yazılsın.
+// ---------------------------------------------------------------------------
+
+model User {
+  id            String    @id @default(uuid()) @db.Uuid
+  email         String    @unique
+  emailVerified DateTime?
+  name          String
+  passwordHash  String?
+  role          Role      @default(campus_editor)
+  /// TOTP gizli anahtarı — yönetici hesaplarında iki adımlı doğrulama zorunlu
+  totpSecret    String?
+  totpEnabledAt DateTime?
+  isActive      Boolean   @default(true)
+  lastLoginAt   DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  /// super_admin ve hq_editor için null — bütün kampüsleri kapsar
+  campusId String? @db.Uuid
+  campus   Campus? @relation(fields: [campusId], references: [id], onDelete: SetNull)
+
+  accounts  Account[]
+  sessions  Session[]
+  posts     Post[]            @relation("PostAuthor")
+  revisions ContentRevision[]
+  auditLogs AuditLog[]
+  uploads   Media[]           @relation("MediaUploader")
+
+  @@index([campusId, role])
+  @@map("users")
+}
+
+model Account {
+  id                String  @id @default(uuid()) @db.Uuid
+  userId            String  @db.Uuid
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(uuid()) @db.Uuid
+  sessionToken String   @unique
+  userId       String   @db.Uuid
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}
+
+// ---------------------------------------------------------------------------
+// İçerik
+// ---------------------------------------------------------------------------
+
+/// Haber ve duyurular
+model Post {
+  id          String        @id @default(uuid()) @db.Uuid
+  slug        String
+  title       String
+  excerpt     String?
+  body        String
+  status      ContentStatus @default(draft)
+  publishedAt DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  /// null = genel müdürlük haberi, tüm sitede görünür
+  campusId String? @db.Uuid
+  campus   Campus? @relation(fields: [campusId], references: [id], onDelete: Cascade)
+
+  authorId String? @db.Uuid
+  author   User?   @relation("PostAuthor", fields: [authorId], references: [id], onDelete: SetNull)
+
+  coverMediaId String? @db.Uuid
+  coverMedia   Media?  @relation("PostCover", fields: [coverMediaId], references: [id], onDelete: SetNull)
+
+  /// Aynı slug farklı kampüslerde tekrar edebilir, kampüs içinde tekildir
+  @@unique([campusId, slug])
+  @@index([status, publishedAt])
+  @@index([campusId, status])
+  @@map("posts")
+}
+
+/// Hakkımızda, Vizyon-Misyon gibi düzenlenebilir statik sayfalar
+model Page {
+  id        String        @id @default(uuid()) @db.Uuid
+  slug      String
+  title     String
+  body      String
+  status    ContentStatus @default(draft)
+  /// <title> ve <meta description> için; boşsa title kullanılır
+  metaTitle       String?
+  metaDescription String?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  campusId String? @db.Uuid
+  campus   Campus? @relation(fields: [campusId], references: [id], onDelete: Cascade)
+
+  @@unique([campusId, slug])
+  @@index([campusId, status])
+  @@map("pages")
+}
+
+// ---------------------------------------------------------------------------
+// Medya
+//
+// Dosyalar uygulama sunucusunda değil S3 uyumlu nesne deposunda durur;
+// veritabanı yalnızca anahtarı ve metadata'yı tutar.
+// ---------------------------------------------------------------------------
+
+model Media {
+  id           String   @id @default(uuid()) @db.Uuid
+  /// Nesne deposundaki anahtar, ör. campuses/atasehir/2026/08/bahce.jpg
+  storageKey   String   @unique
+  originalName String
+  mimeType     String
+  sizeBytes    Int
+  width        Int?
+  height       Int?
+  /// Erişilebilirlik için alternatif metin
+  altText      String?
+  createdAt    DateTime @default(now())
+
+  campusId String? @db.Uuid
+  campus   Campus? @relation(fields: [campusId], references: [id], onDelete: SetNull)
+
+  uploadedById String? @db.Uuid
+  uploadedBy   User?   @relation("MediaUploader", fields: [uploadedById], references: [id], onDelete: SetNull)
+
+  galleryItems GalleryItem[]
+  postCovers   Post[]        @relation("PostCover")
+  staffPhotos  Staff[]       @relation("StaffPhoto")
+
+  @@index([campusId, createdAt])
+  @@map("media")
+}
+
+model Gallery {
+  id          String        @id @default(uuid()) @db.Uuid
+  slug        String
+  title       String
+  description String?
+  status      ContentStatus @default(draft)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  campusId String? @db.Uuid
+  campus   Campus? @relation(fields: [campusId], references: [id], onDelete: Cascade)
+
+  items GalleryItem[]
+
+  @@unique([campusId, slug])
+  @@map("galleries")
+}
+
+model GalleryItem {
+  id        String @id @default(uuid()) @db.Uuid
+  galleryId String @db.Uuid
+  mediaId   String @db.Uuid
+  caption   String?
+  sortOrder Int    @default(0)
+
+  gallery Gallery @relation(fields: [galleryId], references: [id], onDelete: Cascade)
+  media   Media   @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+
+  /// Aynı görsel bir galeriye iki kez eklenemez
+  @@unique([galleryId, mediaId])
+  @@index([galleryId, sortOrder])
+  @@map("gallery_items")
+}
+
+// ---------------------------------------------------------------------------
+// Kadro
+// ---------------------------------------------------------------------------
+
+model Staff {
+  id        String   @id @default(uuid()) @db.Uuid
+  fullName  String
+  title     String
+  bio       String?
+  email     String?
+  isVisible Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  campusId String? @db.Uuid
+  campus   Campus? @relation(fields: [campusId], references: [id], onDelete: Cascade)
+
+  photoId String? @db.Uuid
+  photo   Media?  @relation("StaffPhoto", fields: [photoId], references: [id], onDelete: SetNull)
+
+  @@index([campusId, isVisible, sortOrder])
+  @@map("staff")
+}
+
+// ---------------------------------------------------------------------------
+// Form başvuruları
+//
+// KVKK: saklama/silme akışı createdAt üzerinden yürür.
+// ---------------------------------------------------------------------------
+
+model Lead {
+  id        String     @id @default(uuid()) @db.Uuid
+  type      LeadType
+  status    LeadStatus @default(new)
+  fullName  String
+  phone     String?
+  email     String?
+  message   String?
+  /// Forma özel alanlar (kariyer: pozisyon; franchise: şehir/bütçe)
+  extra     Json?
+  /// Hız sınırı ve kötüye kullanım takibi için
+  ipHash    String?
+  userAgent String?
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  campusId String? @db.Uuid
+  campus   Campus? @relation(fields: [campusId], references: [id], onDelete: SetNull)
+
+  @@index([type, status, createdAt])
+  @@index([campusId, createdAt])
+  @@map("leads")
+}
+
+// ---------------------------------------------------------------------------
+// Sürüm geçmişi ve denetim
+//
+// Polimorfik: entityType + entityId. Foreign key yok, çünkü silinen kaydın
+// geçmişi ve denetim izi kalmalı.
+// ---------------------------------------------------------------------------
+
+model ContentRevision {
+  id         String   @id @default(uuid()) @db.Uuid
+  /// "Post" | "Page" | "Gallery" | "Staff" | "Campus"
+  entityType String
+  entityId   String   @db.Uuid
+  /// Kaydın o andaki tam hâli
+  snapshot   Json
+  note       String?
+  createdAt  DateTime @default(now())
+
+  authorId String? @db.Uuid
+  author   User?   @relation(fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@index([entityType, entityId, createdAt])
+  @@map("content_revisions")
+}
+
+model AuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  /// "create" | "update" | "publish" | "archive" | "delete" | "login"
+  action     String
+  entityType String
+  entityId   String?
+  metadata   Json?
+  ipHash     String?
+  createdAt  DateTime @default(now())
+
+  actorId String? @db.Uuid
+  actor   User?   @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([entityType, entityId, createdAt])
+  @@index([actorId, createdAt])
+  @@map("audit_logs")
+}

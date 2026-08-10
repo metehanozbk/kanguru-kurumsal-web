@@ -114,7 +114,12 @@ Paylaşılan parçalar (`SectionLabel`, `Button`, `Card`, `Chip`, `PlaceholderIm
 
 Kapsam `Teknik Mimari.dc.html` içinde tanımlı. Faz 1 kapanmadan açılmaz.
 
-- [ ] PostgreSQL + Prisma şeması (`campuses`, `users`, `posts`, `pages`, `media`, `galleries`, `staff`, `leads`, `content_revisions`, `audit_logs`)
+- [~] PostgreSQL + Prisma şeması (`campuses`, `users`, `posts`, `pages`, `media`, `galleries`, `staff`, `leads`, `content_revisions`, `audit_logs`)
+      - [x] `prisma/schema.prisma` — 10 tablo + `gallery_items`, 4 enum, kampüs kırılımı — 2026-08-10
+      - [x] `prisma.config.ts`, `lib/db.ts` (PrismaPg adapter singleton), `.env.example` — 2026-08-10
+      - [ ] `.env` doldurulup `kanguru_dev` veritabanının oluşturulması *(Metehan)*
+      - [ ] İlk göç: `npx prisma migrate dev --name init`
+      - [ ] Tohum verisi (`prisma/seed.ts`) — Faz 1'deki `lib/data/*.ts` sabitlerinden türetilecek
 - [ ] Auth.js + TOTP, rol katmanı (`super_admin`, `hq_editor`, `campus_admin`, `campus_editor`)
 - [ ] Kampüs bazlı izin kısıtı — veri katmanında zorunlu
 - [ ] Form backend'leri (Biz Sizi Arayalım, Franchise, İletişim, Kariyer) + hız sınırı

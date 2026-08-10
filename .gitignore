@@ -32,6 +32,11 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+# şablon dosya repoda kalmalı — .env* kalıbı onu da yakalıyordu
+!.env.example
+
+# prisma — üretilen istemci, `prisma generate` ile yeniden oluşur
+/lib/generated/
 
 # vercel
 .vercel

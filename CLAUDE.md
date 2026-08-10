@@ -20,6 +20,15 @@ Pratikte bunun anlamı:
 
 > **Kritik:** Bu Next.js sürümü eğitim verisinden farklı. API'ler, konvansiyonlar ve dosya yapısı değişmiş olabilir. Kod yazmadan önce `node_modules/next/dist/docs/` altındaki ilgili rehberi oku. Varsayımla ilerleme.
 
+Veri katmanı (Faz 2): **PostgreSQL 18** · **Prisma 7.9** · Auth.js + TOTP · S3 uyumlu medya deposu.
+
+> **Prisma 7 de eğitim verisinden farklı.** Doğrulanmış dört kırılma:
+>
+> 1. Generator adı `prisma-client` (eski `prisma-client-js` değil) ve `output` **zorunlu**.
+> 2. Rust motoru kaldırıldı — `PrismaClient` bir **driver adapter olmadan başlatılamaz** (`@prisma/adapter-pg`).
+> 3. `url` artık `schema.prisma` içinde **tanımlanamaz**; CLI için `prisma.config.ts`, çalışma zamanı için adapter.
+> 4. `.env` **otomatik yüklenmez** — `prisma.config.ts` içinde `process.loadEnvFile` ile yükleniyor.
+
 ## Tasarım Tokenları
 
 | Amaç | Kod |

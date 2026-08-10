@@ -1,11 +1,16 @@
 import { Icon } from "@/components/ui/Icon";
 import { KURUM, SOSYAL_HESAPLAR } from "@/lib/data/kurum";
 
-/** Header'ın üstündeki magenta iletişim şeridi. */
+/**
+ * Header'ın üstündeki magenta iletişim şeridi.
+ *
+ * Ölçüler canlı siteden: tam genişlik, 50px yan boşluk, 10px dikey dolgu,
+ * 15px metin. Kenardan kenara uzanır — içerik kapsayıcısına hizalanmaz.
+ */
 export function TopBar() {
   return (
-    <div className="bg-brand text-[13px] tracking-[.01em] text-white">
-      <div className="mx-auto flex max-w-wide flex-wrap items-center gap-[30px] px-8 py-[13px]">
+    <div className="bg-brand-soft text-[15px] tracking-[.01em] text-white">
+      <div className="flex flex-wrap items-center gap-[30px] px-[50px] py-2.5">
         <a href={KURUM.telefonHref} className="flex items-center gap-[9px] font-bold hover:text-gold">
           <Icon ad="telefon" size={15} className="text-gold" />
           {KURUM.telefon}
@@ -22,7 +27,7 @@ export function TopBar() {
         </span>
 
         <span className="ml-auto flex items-center gap-[18px]">
-          {SOSYAL_HESAPLAR.filter((s) => s.ikon !== "twitter").map((s) => (
+          {SOSYAL_HESAPLAR.map((s) => (
             <a
               key={s.ad}
               href={s.href}

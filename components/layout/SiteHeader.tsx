@@ -18,15 +18,16 @@ export function SiteHeader() {
     <>
       <TopBar />
       <YapiskanHeader>
-        <div className="mx-auto flex max-w-wide items-stretch gap-10 px-8 py-5">
+        {/* Canlı sitedeki gibi tam genişlik, 50px yan boşluk, 86px yükseklik. */}
+        <div className="flex h-[86px] items-stretch px-[50px]">
           <Link href="/" className="flex shrink-0 items-center" aria-label={`${KURUM.ad} — Anasayfa`}>
             <Image
               src="/logo.svg"
               alt={KURUM.ad}
-              width={210}
-              height={64}
+              width={180}
+              height={75}
               priority
-              className="block h-16 w-auto"
+              className="block h-[75px] w-auto"
             />
           </Link>
 
@@ -35,7 +36,8 @@ export function SiteHeader() {
           <Link
             href="/haberler"
             aria-label="Ara"
-            className="flex shrink-0 items-center text-brand hover:text-gold"
+            // 125px, canlıda menünün bitişiyle arama ikonu arasındaki mesafe.
+            className="ml-[125px] flex shrink-0 items-center text-brand-deep hover:text-gold"
           >
             <Icon ad="ara" size={22} />
           </Link>

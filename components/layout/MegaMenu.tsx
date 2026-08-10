@@ -26,10 +26,10 @@ export function MegaMenu({ menu }: { menu: MenuOgesi[] }) {
 
   return (
     <nav
-      // `-my-5` header'ın dikey dolgusunu yutar; içeride ayrıca `py-5`
-      // olmadığı için menü öğeleri header'ın tam yüksekliğine uzanır ve
-      // açılır panel (`top-full`) canlı sitedeki gibi alt kenardan başlar.
-      className="-my-5 ml-auto flex min-w-0 items-stretch justify-end gap-x-[clamp(12px,1.8vw,34px)] overflow-visible text-sm font-extrabold tracking-[.04em] whitespace-nowrap text-brand"
+      // Menü öğeleri header'ın tam yüksekliğine uzanır; açılır panel
+      // (`top-full`) böylece canlı sitedeki gibi alt kenardan başlar.
+      // Aralık, tipografi ve renk de canlıdan: 40px, 14px/700, #80034d.
+      className="ml-auto flex min-w-0 items-stretch justify-end gap-x-10 overflow-visible text-sm font-bold whitespace-nowrap text-brand-deep"
       onMouseLeave={kapat}
     >
       {menu.map((oge) => {
@@ -41,7 +41,7 @@ export function MegaMenu({ menu }: { menu: MenuOgesi[] }) {
             <Link
               key={oge.ad}
               href={oge.href}
-              className="flex items-center text-brand hover:text-gold"
+              className="flex items-center text-brand-deep hover:text-gold"
               onFocus={kapat}
             >
               {oge.ad}
@@ -60,7 +60,7 @@ export function MegaMenu({ menu }: { menu: MenuOgesi[] }) {
           >
             <Link
               href={oge.href}
-              className="flex items-center text-brand hover:text-gold"
+              className="flex items-center text-brand-deep hover:text-gold"
               aria-expanded={bu}
               onFocus={() => {
                 setAcik(oge.ad);

@@ -138,6 +138,9 @@ Paylaşılan parçalar (`SectionLabel`, `Button`, `Card`, `Chip`, `PlaceholderIm
       yukarı çık düğmesi, hızlı bağlantı renk geçişi) — 2026-08-10
 - [x] Ortak kabuk canlıya hizalandı: üst bar, header, açılır menü konumu,
       footer; `/neden-kanguru` + `/basarilarimiz` eklendi — 2026-08-10
+- [x] İki fontlu tipografi (Montserrat başlık + Roboto gövde) — 2026-08-10
+- [x] Hover dili canlıdan: kart/etkinlik başlıkları, butonlar, footer
+      listeleri — 2026-08-10
       - [ ] Kampüs, galeri, eğitim, kariyer, franchise sayfalarındaki yer tutucular
             *(canlı sitede karşılığı yok — kurumdan fotoğraf bekliyor)*
 - [ ] Görsel karşılaştırma: tarayıcı önizlemesi bu oturumda çalışmadı, sayfalar

@@ -49,10 +49,25 @@ footer `#9e1f63`, koyu lacivert `#021d3a`, açılır menü `#80034d`.
 Menü canlıdaki yedi başlığa indi; `KADEMELER` EĞİTİM'in altına taşındı,
 yerine `/neden-kanguru` (+ `/basarilarimiz`) açıldı — toplam 37 route.
 
-**Sıradaki iş — kalan 12 sayfanın `.dc.html` ile karşılaştırılması.** Ekran
-görüntüsü alınamıyor (Browser paneli görünür değilken sayfa kare üretmiyor,
-lazy-load da tetiklenmiyor), bu yüzden karşılaştırma DOM/hesaplanmış CSS
-ölçümüyle yapılıyor — bu yöntem slider ve dekor hizalamasında işe yaradı.
+**Tipografi iki fonta çıktı.** Canlı site Montserrat'ı yalnızca başlık, menü ve
+butonlarda kullanıyor; gövde metinlerinin tamamı Roboto. Ayrım tek taban
+kuralıyla kuruldu (`h1`–`h6` + `font-bold`/`font-extrabold` → Montserrat),
+77 ayrı yere sınıf eklenmedi. `font-semibold` bilerek dışarıda.
+
+**Hover dili canlıdan.** Kartlarda görsel zoom + başlık turuncusu, butonlarda
+zemin magentaya, footer listelerinde 6px sağa kayma, etkinlik başlıklarında
+turuncu. Hepsi gerçek fare hover'ıyla ölçülerek doğrulandı.
+
+**Sıradaki iş — kalan 12 sayfanın `.dc.html` ile karşılaştırılması.** Anasayfa
+ve ortak kabuk bitti; hakkımızda, vizyon-misyon, eğitim, kademe, kampüsler,
+kampüs detayı (4 alt sayfa), haberler, duyurular, kariyer, franchise, iletişim
+kaldı.
+
+Ekran görüntüsü panel açıkken alınabiliyor ama ~%15 ölçekte üretiliyor, piksel
+karşılaştırmasına yetmiyor; karşılaştırma DOM/hesaplanmış CSS ölçümüyle
+yapılıyor. Gerçek fare hover'ı **yalnızca panel kendi doğal boyutundayken**
+tetikleniyor — `resize_window` ile 1440/1900'e çıkarıldığında `:hover` zinciri
+boş dönüyor. Hover testi için panel doğal boyutta bırakılmalı.
 
 Kampüs, galeri, eğitim, kariyer ve franchise sayfalarındaki yer tutucuların
 canlı sitede karşılığı yok; kurumdan fotoğraf gelmesini bekliyor.
@@ -86,7 +101,47 @@ Format:
 **Etiketler:** `ÖN YÜZ` · `VERİ` · `İÇERİK` · `ALTYAPI` · `SEO`
 **Öncelik:** `P1` bu fazı bloke ediyor · `P2` bu fazda yapılmalı · `P3` olsa güzel
 
-*(Şu an boş.)*
+- [ ] 2026-08-10 · [ÖN YÜZ] · P2 — Buton taban stilini canlıya çek
+      Dosya: `components/ui/Buton.tsx`
+      Bağlam: Buton hover'ı canlıya hizalandı (zemin+kenarlık magentaya, 0.4s)
+      ama taban stili paketten geliyor: bizde altın `#e6a600`, 13.5px metin,
+      15/26px dolgu, 6px köşe. Canlıda turuncu `#f7941d`, 16px metin, 0-35px
+      dolgu + 50px satır yüksekliği, 5px köşe. Sadece hover sorulduğu için
+      tabana dokunulmadı. Yapılırsa butonun geçtiği her sayfa etkilenir
+      (anasayfa, kademe, eğitim, hakkımızda, kampüs detayı, franchise, kariyer).
+
+- [ ] 2026-08-10 · [ÖN YÜZ] · P3 — Tipografi ölçeklerini canlıya çek
+      Dosya: `app/globals.css`, sayfa bileşenleri
+      Bağlam: Font aileleri artık birebir (Montserrat + Roboto) ama boyut ve
+      ağırlıklar paketten geliyor: kart başlığı bizde 20px/800 canlıda 20px/600,
+      sayfa başlığı 46px/800 canlıda 48px/700, kart özeti 14px canlıda 16px,
+      tarih etiketi 13px/600 canlıda 15px/400. Tek tek değil bütün olarak
+      karar verilmeli — sitenin tipografik ölçeğini baştan sona değiştirir.
+
+- [ ] 2026-08-10 · [ÖN YÜZ] · P3 — EĞİTİM açılır menüsü 12 öğeye çıktı
+      Dosya: `lib/data/navigasyon.ts`, `components/layout/MegaMenu.tsx`
+      Bağlam: Menü canlıdaki yedi başlığa indirilirken KADEMELER kendi öğesi
+      olmaktan çıkıp EĞİTİM'in altına taşındı; liste 6 model + 6 kademe = 12
+      satır oldu ve dikeyde uzun duruyor. İki kolona bölmek ya da kademeleri
+      ikinci seviyeye (`altAlt`) almak denenebilir — ikinci seviye şu an Yaşam
+      Becerileri atölyeleri tarafından kullanılıyor, çakışmaya dikkat.
+
+- [ ] 2026-08-10 · [ÖN YÜZ] · P3 — İletişim kolonu bağlantılarına kayma efekti
+      Dosya: `components/layout/SiteFooter.tsx`
+      Bağlam: Footer'daki "Son Haber ve Duyurular" ve "Menü" listelerine 6px
+      sağa kayma hover'ı eklendi. İletişim kolonundaki telefon ve e-posta
+      bağlantıları dışarıda kaldı — orada ok yerine ikon var ve ikon 30px'lik
+      sabit bir grid kolonunda duruyor, aynı kayma farklı görünür. Denenirse
+      ikonun mu yoksa yalnızca metnin mi kayacağına karar verilmeli.
+
+- [ ] 2026-08-10 · [İÇERİK] · P3 — Footer haber başlıklarını kelime sınırında kırp
+      Dosya: `components/layout/SiteFooter.tsx`
+      Bağlam: Canlı site footer'daki başlıkları 30 karakterde, kelime ortasından
+      kesiyor ("NİL ARYA ŞAHİN'İN KİŞİSEL SERG"). Bu bir kusur olduğu için
+      taşınmadı, bizde başlıklar tam görünüyor ve uzun olanlar iki satıra
+      taşıyor. İstenirse kelime sınırında kesip "…" ekleyen bir yardımcı
+      yazılabilir — `lib/` altında, Faz 2'de veritabanından gelen başlıklar
+      için de kullanılır.
 
 ---
 

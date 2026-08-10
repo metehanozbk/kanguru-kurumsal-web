@@ -2,16 +2,20 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Icon } from "@/components/ui/Icon";
 import type { Slide } from "@/lib/types";
 
 /**
  * Manşet slider — çapraz geçişli, otomatik dönen.
  *
- * Görseller gelmediği için her slayt çizgili yer tutucu + dosya notu gösterir.
+ * Görseller gelmediği için her slayt magenta yer tutucu + dosya notu gösterir.
  * Otomatik geçiş kullanıcı ok tuşlarına bastığında yeniden başlar; sürekli
  * dönen bir zamanlayıcının tıklamanın hemen ardından slayt değiştirmesi
  * rahatsız edici oluyor.
+ *
+ * Navigasyon yalnızca iki çıplak ok — tasarım paketinde nokta göstergesi yok,
+ * canlı sitede ise hiç kontrol yok. Ortası paket lehine karara bağlandı.
+ * Gerçek görseller 1920×640 ve yazıları içine gömülü geliyor; bu yüzden
+ * canlı sitedeki %40 koyu katman uygulanmıyor.
  */
 export function ManseSlider({
   slides,
@@ -48,17 +52,17 @@ export function ManseSlider({
   }
 
   return (
-    <section aria-label="Manşet" className="relative h-[640px] overflow-hidden bg-placeholder">
+    <section aria-label="Manşet" className="relative h-[640px] overflow-hidden bg-brand">
       {slides.map((s, i) => (
         <Link
           key={s.gorselNotu}
           href={s.href}
           aria-hidden={i !== aktif}
           tabIndex={i === aktif ? 0 : -1}
-          className="ph absolute inset-0 flex items-end p-6 transition-opacity duration-500"
+          className="absolute inset-0 flex items-center justify-center bg-brand transition-opacity duration-[550ms] ease-out"
           style={{ opacity: i === aktif ? 1 : 0, pointerEvents: i === aktif ? "auto" : "none" }}
         >
-          <span className="font-mono text-[11.5px] text-faint">{s.gorselNotu}</span>
+          <span className="font-mono text-xs text-white/60">{s.gorselNotu}</span>
         </Link>
       ))}
 
@@ -66,33 +70,18 @@ export function ManseSlider({
         type="button"
         onClick={() => gec(aktif - 1)}
         aria-label="Önceki manşet"
-        className="absolute top-1/2 left-6 z-10 flex size-12 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/85 text-ink transition-colors hover:bg-white"
+        className="absolute top-1/2 left-[34px] z-10 h-[66px] w-[46px] -translate-y-1/2 cursor-pointer text-[44px] leading-none text-white transition-opacity hover:opacity-70"
       >
-        <Icon ad="ok-sol" size={20} />
+        ‹
       </button>
       <button
         type="button"
         onClick={() => gec(aktif + 1)}
         aria-label="Sonraki manşet"
-        className="absolute top-1/2 right-6 z-10 flex size-12 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/85 text-ink transition-colors hover:bg-white"
+        className="absolute top-1/2 right-[34px] z-10 h-[66px] w-[46px] -translate-y-1/2 cursor-pointer text-[44px] leading-none text-white transition-opacity hover:opacity-70"
       >
-        <Icon ad="ok-sag" size={20} />
+        ›
       </button>
-
-      <span className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 gap-2.5">
-        {slides.map((s, i) => (
-          <button
-            key={s.gorselNotu}
-            type="button"
-            onClick={() => gec(i)}
-            aria-label={`${i + 1}. manşete git`}
-            aria-current={i === aktif}
-            className={`h-2.5 cursor-pointer rounded-full transition-all ${
-              i === aktif ? "w-7 bg-brand" : "w-2.5 bg-white/70 hover:bg-white"
-            }`}
-          />
-        ))}
-      </span>
     </section>
   );
 }

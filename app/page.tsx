@@ -5,6 +5,7 @@ import { ManseSlider } from "@/components/home/ManseSlider";
 import { BilgiAlFormu } from "@/components/form/BilgiAlFormu";
 import { Buton } from "@/components/ui/Buton";
 import { Icon } from "@/components/ui/Icon";
+import { KartGorseli } from "@/components/ui/KartGorseli";
 import { Placeholder } from "@/components/ui/Placeholder";
 import { HIZLI_BAGLANTILAR } from "@/lib/data/kurum";
 import { ETKINLIKLER, icerikler } from "@/lib/data/icerikler";
@@ -55,8 +56,19 @@ export default function Anasayfa() {
       </section>
 
       {/* Parlak Bir Gelecek + Etkinlikler */}
-      <section className="bg-card">
-        <div className="mx-auto grid max-w-content grid-cols-2 items-start gap-20 px-8 py-24">
+      <section className="relative overflow-hidden bg-card">
+        {/* Canlı sitedeki dekoratif öğrenci grubu — sol alt köşe, 332×263 */}
+        <Image
+          src="/dekor/ogrenci-grubu.png"
+          alt=""
+          aria-hidden
+          width={332}
+          height={263}
+          className="pointer-events-none absolute bottom-0 left-0 select-none"
+        />
+        {/* Alt boşluk dekoratif görselin bandını açıyor — canlıda bölüm daha uzun
+            olduğu için görsel metnin altında kalıyor, burada elle yer açılmalı. */}
+        <div className="relative mx-auto grid max-w-content grid-cols-2 items-start gap-20 px-8 pt-24 pb-[240px]">
           <div>
             <h2 className="mb-[30px] text-[46px] leading-[1.12] font-extrabold tracking-[-.02em] text-brand">
               Parlak Bir Gelecek
@@ -91,7 +103,13 @@ export default function Anasayfa() {
                   href="/haberler"
                   className="grid grid-cols-[96px_1fr] items-start gap-5 border-b border-[#f0eef1] pb-5"
                 >
-                  <Placeholder className="h-[76px] rounded-md" />
+                  <KartGorseli
+                    gorsel={e.gorsel}
+                    alt={e.baslik}
+                    not=""
+                    sizes="96px"
+                    className="h-[76px] rounded-md"
+                  />
                   <span>
                     <span className="mb-[7px] flex gap-4 text-[12.5px] font-semibold text-faint">
                       <span className="text-gold">{tarihiBicimle(e.tarih)}</span>

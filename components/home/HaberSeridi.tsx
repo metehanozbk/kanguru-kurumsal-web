@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Icon } from "@/components/ui/Icon";
-import { Placeholder } from "@/components/ui/Placeholder";
+import { KartGorseli } from "@/components/ui/KartGorseli";
 import { AKSAN_METIN } from "@/lib/renk";
 import { tarihiBicimle } from "@/lib/tarih";
 import type { Icerik } from "@/lib/types";
@@ -62,7 +62,13 @@ export function HaberSeridi({ icerikler }: { icerikler: Icerik[] }) {
               href={h.tur === "Haber" ? "/haberler" : "/duyurular"}
               className="block overflow-hidden rounded-lg bg-card shadow-[0_6px_24px_rgb(33_29_36_/_0.06)] transition-transform hover:-translate-y-1"
             >
-              <Placeholder not="haber görseli — 800×560" className="h-[230px]" />
+              <KartGorseli
+                gorsel={h.gorsel}
+                alt={h.baslik}
+                not="haber görseli — 800×560"
+                sizes="440px"
+                className="h-[230px]"
+              />
               <span className="block px-7 pt-[26px] pb-[30px]">
                 <span className="mb-3.5 flex flex-wrap gap-x-5 gap-y-2.5 text-[13px] font-semibold text-muted">
                   <span className="whitespace-nowrap">

@@ -103,13 +103,15 @@ export function SiteFooter() {
       <div className="bg-ink-navy">
         <div className="mx-auto flex max-w-[1560px] flex-wrap items-center justify-between gap-6 px-[42px] py-[26px] text-[17px] text-white">
           <span>Copyrights © {new Date().getFullYear()} {KURUM.uzunAd}.</span>
-          <span className="flex items-center gap-2.5 text-sm text-white/80">
-            <span className="size-[22px] shrink-0 rounded-full bg-[linear-gradient(90deg,#f5921e_50%,#4a2c6b_50%)]" />
-            <span className="leading-[1.15]">
-              <span className="block font-semibold">Mandalin</span>
-              <span className="block text-[11px] opacity-80">Ajans</span>
-            </span>
-          </span>
+          <a
+            href="https://mandalinajans.com/"
+            target="_blank"
+            rel="noreferrer"
+            title="Mandalin Ajans"
+            className="opacity-90 transition-opacity hover:opacity-100"
+          >
+            <Image src="/mandalin-logo.svg" alt="Mandalin Ajans" width={132} height={41} />
+          </a>
         </div>
       </div>
     </footer>

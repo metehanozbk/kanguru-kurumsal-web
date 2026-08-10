@@ -14,6 +14,7 @@ export const ICERIKLER: Icerik[] = [
     tur: "Haber",
     tarih: "2026-06-04",
     aksan: "brand",
+    gorsel: "/icerik/nil-arya-sahin-kisisel-sergisi.jpg",
   },
   {
     slug: "haziran-ayi-yemek-listesi",
@@ -22,6 +23,7 @@ export const ICERIKLER: Icerik[] = [
     tur: "Duyuru",
     tarih: "2026-06-01",
     aksan: "gold",
+    gorsel: "/icerik/haziran-ayi-yemek-listesi.jpg",
   },
   {
     slug: "bahar-turnuvasi-madalya-toreni",
@@ -30,6 +32,7 @@ export const ICERIKLER: Icerik[] = [
     tur: "Haber",
     tarih: "2026-05-28",
     aksan: "gold",
+    gorsel: "/icerik/bahar-turnuvasi-madalya-toreni.jpg",
   },
   {
     slug: "2026-27-kayit-donemi-basladi",
@@ -70,6 +73,7 @@ export const ICERIKLER: Icerik[] = [
     tur: "Duyuru",
     tarih: "2026-04-20",
     aksan: "gold",
+    gorsel: "/icerik/kgs-cevap-anahtarlari.jpg",
   },
   {
     slug: "nisan-ayi-yemek-listesi",
@@ -102,6 +106,7 @@ export const ICERIKLER: Icerik[] = [
     tur: "Haber",
     tarih: "2026-01-11",
     aksan: "gold",
+    gorsel: "/icerik/regaip-kandiliniz-mubarek-olsun.jpg",
   },
   {
     slug: "gazeteciler-gunu-kutlu-olsun",
@@ -110,6 +115,7 @@ export const ICERIKLER: Icerik[] = [
     tur: "Haber",
     tarih: "2026-01-10",
     aksan: "brand",
+    gorsel: "/icerik/gazeteciler-gunu-kutlu-olsun.jpg",
   },
 ];
 
@@ -129,15 +135,18 @@ export const ETKINLIKLER = [
     tarih: "2026-06-04",
     baslik: "Hadis Tiyatro Yarışması",
     ozet: "Tiyatro yarışmasında öğrencilerimiz sahne aldı.",
+    gorsel: "/etkinlik/hadis-tiyatro-yarismasi.jpg",
   },
   {
     tarih: "2026-06-03",
     baslik: "Nil Arya Şahin'in Kişisel Sergisi",
     ozet: "Öğrencimizin kişisel sergisi yoğun katılımla açıldı.",
+    gorsel: "/etkinlik/nil-arya-sahin-kisisel-sergisi.jpg",
   },
   {
     tarih: "2026-02-10",
     baslik: "Söyleşi",
     ozet: "“Hayallerimin Hür Kanatları” söyleşimizde yazarımızı ağırladık.",
+    gorsel: "/etkinlik/soylesi.jpg",
   },
 ];

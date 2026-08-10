@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Placeholder } from "@/components/ui/Placeholder";
+import { KartGorseli } from "@/components/ui/KartGorseli";
 import { AKSAN_METIN } from "@/lib/renk";
 import { tarihiBicimle } from "@/lib/tarih";
 import type { Icerik } from "@/lib/types";
@@ -24,7 +24,13 @@ export function IcerikListesi({ icerikler }: { icerikler: Icerik[] }) {
             href={i.tur === "Haber" ? "/haberler" : "/duyurular"}
             className="kart block overflow-hidden rounded-lg"
           >
-            <Placeholder not="görsel — 800×560" className="h-[210px]" />
+            <KartGorseli
+              gorsel={i.gorsel}
+              alt={i.baslik}
+              not="görsel — 800×560"
+              sizes="440px"
+              className="h-[210px]"
+            />
             <span className="block px-7 pt-6 pb-7">
               <span className="mb-3.5 flex flex-wrap gap-x-5 gap-y-2.5 text-[13px] font-semibold text-muted">
                 <span className="whitespace-nowrap">

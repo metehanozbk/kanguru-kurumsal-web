@@ -73,6 +73,8 @@ export type Icerik = {
   /** ISO 8601 (`2026-06-04`). Görüntüleme biçimi `lib/tarih.ts` içinde. */
   tarih: string;
   aksan: Aksan;
+  /** `public/icerik/` altındaki kart görseli. Yoksa yer tutucu gösterilir. */
+  gorsel?: string;
 };
 
 /* -------------------------------------------------------------------------- */

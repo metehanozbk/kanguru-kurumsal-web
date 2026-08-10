@@ -24,6 +24,12 @@ export const metadata: Metadata = {
   },
   description:
     "Kanguru Okulları — okul öncesinden liseye, Türkiye genelindeki kampüsleriyle çocukların potansiyelini ortaya çıkaran eğitim kurumu.",
+  openGraph: {
+    type: "website",
+    locale: "tr_TR",
+    siteName: "Kanguru Okulları",
+    images: [{ url: "/og-gorsel.jpg", width: 800, height: 500, alt: "Kanguru Okulları" }],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

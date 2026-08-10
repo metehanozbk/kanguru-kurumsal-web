@@ -64,12 +64,7 @@ Format:
 **Etiketler:** `ÖN YÜZ` · `VERİ` · `İÇERİK` · `ALTYAPI` · `SEO`
 **Öncelik:** `P1` bu fazı bloke ediyor · `P2` bu fazda yapılmalı · `P3` olsa güzel
 
-- [ ] 2026-08-08 · [ALTYAPI] · P3 — Satır sonlarını `.gitattributes` ile sabitle
-      Dosya: `.gitattributes` (henüz yok, kök dizin)
-      Bağlam: İlk push sırasında Git her dosya için "LF will be replaced by CRLF"
-      uyarısı verdi. Windows'ta zararsız, ama başka bir makineden veya CI'dan
-      katkı gelirse tüm dosyalar sahte "değişmiş" görünür. Çözüm tek satır:
-      `* text=auto eol=lf`. Tek geliştirici olduğumuz sürece acil değil.
+*(Şu an boş.)*
 
 ---
 
@@ -77,7 +72,12 @@ Format:
 
 *(Bu bölüm yalnızca park kuyruğundan çıkan görevler içindir. Planlı adımların ilerlemesi `PROGRESS.md`'de tutulur.)*
 
-*(Şu an boş.)*
+- [x] 2026-08-10 · [ALTYAPI] · P3 — Satır sonları `.gitattributes` ile sabitlendi
+      Dosya: `.gitattributes`
+      Sonuç: `* text=auto eol=lf` + ikili dosya işaretleri. Asıl sebep
+      `core.autocrlf=true` idi; depo yerelinde `false` yapıldı ve çalışma kopyası
+      yeniden checkout edilerek LF'e çevrildi. "LF will be replaced by CRLF"
+      uyarısı artık çıkmıyor.
 
 ---
 

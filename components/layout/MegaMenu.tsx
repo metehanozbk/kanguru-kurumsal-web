@@ -26,7 +26,10 @@ export function MegaMenu({ menu }: { menu: MenuOgesi[] }) {
 
   return (
     <nav
-      className="-my-5 ml-auto flex min-w-0 items-stretch justify-end gap-x-[clamp(12px,1.8vw,34px)] overflow-visible py-5 text-sm font-extrabold tracking-[.04em] whitespace-nowrap text-brand"
+      // `-my-5` header'ın dikey dolgusunu yutar; içeride ayrıca `py-5`
+      // olmadığı için menü öğeleri header'ın tam yüksekliğine uzanır ve
+      // açılır panel (`top-full`) canlı sitedeki gibi alt kenardan başlar.
+      className="-my-5 ml-auto flex min-w-0 items-stretch justify-end gap-x-[clamp(12px,1.8vw,34px)] overflow-visible text-sm font-extrabold tracking-[.04em] whitespace-nowrap text-brand"
       onMouseLeave={kapat}
     >
       {menu.map((oge) => {

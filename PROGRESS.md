@@ -63,62 +63,72 @@ Projenin adım adım planı ve ilerleme durumu.
 
 ### Adım 2 — Ortak kabuk
 
-- [ ] Logonun indirilmesi → `public/logo.svg` + `public/logo-light.svg` (dış bağımlılık kaldırılır)
-- [ ] `components/layout/TopBar.tsx` — magenta şerit: telefon, e-posta, adres, sosyal medya
-- [ ] `components/layout/SiteHeader.tsx` — sticky, logo, ana navigasyon
-- [ ] `components/layout/MegaMenu.tsx` — 5 açılır menü, iki seviyeli (EĞİTİM → YAŞAM BECERİLERİ → 7 atölye), client component
-- [ ] `components/layout/SiteFooter.tsx` — koyu zemin, 4 kolon, son haberler
-- [ ] Kabuğun `app/layout.tsx`'e bağlanması
+- [x] Logonun indirilmesi → `public/logo.svg` + `public/logo-light.svg` — 2026-08-10
+- [x] `components/layout/TopBar.tsx` — magenta şerit: telefon, e-posta, adres, sosyal — 2026-08-10
+- [x] `components/layout/SiteHeader.tsx` — sticky, logo, arama — 2026-08-10
+- [x] `components/layout/MegaMenu.tsx` — iki seviyeli, veriden türeyen açılır menüler — 2026-08-10
+- [x] `components/layout/SiteFooter.tsx` — 4 kolon, son içerikler, telif şeridi — 2026-08-10
+- [x] Kabuğun `app/layout.tsx`'e bağlanması + `SabitAksiyonlar` (WhatsApp, yukarı) — 2026-08-10
+- [x] `components/ui/Icon.tsx` — Font Awesome CDN yerine inline SVG set — 2026-08-10
 
 ### Adım 3 — Veri katmanı
 
-- [ ] `lib/types.ts` — `Kampus`, `Haber`, `Kademe`, `EgitimModeli`, `Pozisyon`, `Slide`, `HizliBaglanti`
-- [ ] `lib/data/kampusler.ts` — `slug` alanı ile (routing bundan beslenir)
-- [ ] `lib/data/haberler.ts`
-- [ ] `lib/data/kademeler.ts`
-- [ ] `lib/data/egitim.ts` — model bileşenleri, ölçme değerlendirme
-- [ ] `lib/data/pozisyonlar.ts`
-- [ ] `lib/data/slides.ts`
-- [ ] `lib/data/hizli-baglantilar.ts`
-- [ ] `lib/data/navigasyon.ts` — mega menü yapısı
+- [x] `lib/types.ts` — Faz 2 şemasıyla hizalı tipler — 2026-08-10
+- [x] `lib/data/kampusler.ts` — 5 kampüs + `kampuslerByKademe` ilişkisi — 2026-08-10
+- [x] `lib/data/kademeler.ts` — 6 kademe, kampüsten bağımsız — 2026-08-10
+- [x] `lib/data/icerikler.ts` — haber + duyuru tek listede, `tur` ile ayrılıyor — 2026-08-10
+- [x] `lib/data/egitim.ts` — model bileşenleri, ölçme değerlendirme, başarılar — 2026-08-10
+- [x] `lib/data/kariyer.ts`, `franchise.ts`, `kurumsal.ts`, `kurum.ts` — 2026-08-10
+- [x] `lib/data/navigasyon.ts` — mega menü kademe/kampüs listelerinden türüyor — 2026-08-10
+- [x] `lib/renk.ts` (aksan → sınıf), `lib/tarih.ts` (hydration güvenli biçimleyici) — 2026-08-10
+
+> **Kampüs ≠ kademe.** İki bağımsız varlık; ilişki tek yönlü
+> (`Kampus.kademeSluglari`). Yeni kampüs kademe menüsünü, yeni kademe kampüs
+> menüsünü etkilemiyor.
 
 ### Adım 4 — Route iskeleti
 
 Her sayfa önce başlık + kabuk ile ayağa kalkar, menü linkleri gerçek route'lara bağlanır.
 
-- [ ] `app/page.tsx` — Anasayfa
-- [ ] `app/hakkimizda/page.tsx`
-- [ ] `app/hakkimizda/vizyon-misyon/page.tsx`
-- [ ] `app/egitim/page.tsx`
-- [ ] `app/kampusler/page.tsx`
-- [ ] `app/kampus/[slug]/layout.tsx` — kampüse özel alt navigasyon
-- [ ] `app/kampus/[slug]/page.tsx` + `generateStaticParams`
-- [ ] `app/haberler/page.tsx`
-- [ ] `app/kariyer/page.tsx`
-- [ ] `app/franchise/page.tsx`
-- [ ] `app/iletisim/page.tsx`
-- [ ] Mega menü linklerinin gerçek route'lara bağlanması
+- [x] `app/page.tsx` — Anasayfa — 2026-08-10
+- [x] `app/hakkimizda/page.tsx` + `vizyon-misyon/` — 2026-08-10
+- [x] `app/egitim/page.tsx` — 2026-08-10
+- [x] `app/kademe/[slug]/page.tsx` — kademenin kendi route'u — 2026-08-10
+- [x] `app/kampusler/page.tsx` — 2026-08-10
+- [x] `app/kampus/[slug]/layout.tsx` — hero + alt navigasyon — 2026-08-10
+- [x] `app/kampus/[slug]/` — `page`, `olanaklar`, `galeri`, `iletisim` — 2026-08-10
+- [x] `app/haberler/page.tsx` + `app/duyurular/page.tsx` — 2026-08-10
+- [x] `app/kariyer/page.tsx`, `app/franchise/page.tsx`, `app/iletisim/page.tsx` — 2026-08-10
+- [x] Mega menü linklerinin gerçek route'lara bağlanması — 2026-08-10
+
+> Kampüs alt bölümleri sayfa içi çapa değil **ayrı route** oldu — her bölümün
+> kendi URL'i ve metadata'sı var. `generateStaticParams` ile 5 kampüs × 4 bölüm
+> + 6 kademe build'de üretiliyor; toplam 35 sayfa.
 
 ### Adım 5 — Sayfa içerikleri
 
 Paylaşılan parçalar (`SectionLabel`, `Button`, `Card`, `Chip`, `PlaceholderImage`) yol boyunca `components/ui/` altında birikir.
 
-- [ ] **Anasayfa** — ManşetSlider, Kademeler, Parlak Bir Gelecek + Etkinlikler, Haber ve Duyurular, Video + Biz Sizi Arayalım, Akademik Eğitim ve Başarılar, Hızlı Bağlantılar
-- [ ] **Kampüsler** — giriş, bölge filtre çipleri (client state), kampüs kartları, Franchise CTA
-- [ ] **KampusDetay** — hero, olanaklar, galeri, iletişim ve kayıt
-- [ ] **Eğitim** — hero, kademeler, model bileşenleri, ölçme değerlendirme, CTA
-- [ ] **Hakkımızda** — sayfa başlığı, içerik blokları, etiketler
-- [ ] **Vizyon Misyon** — başlık, kapak görseli, "Biz Kimiz" blokları
-- [ ] **Haberler** — banner, duyuru listesi, sayfalama
-- [ ] **Kariyer** — hero, "Neden Kanguru'da", açık pozisyonlar, genel başvuru formu
-- [ ] **Franchise** — hero, destek paketi, süreç adımları, başvuru formu
-- [ ] **İletişim** — banner, iletişim kanalları, form, harita
+- [x] **Anasayfa** — slider, kademeler, Parlak Bir Gelecek + Etkinlikler, haber şeridi, video + Biz Sizi Arayalım, Akademik Eğitim/Başarılar, hızlı bağlantılar — 2026-08-10
+- [x] **Kampüsler** — bölge filtre çipleri (client state), kampüs kartları, Franchise CTA — 2026-08-10
+- [x] **Kampüs detayı** — hero, genel bakış, olanaklar, galeri, iletişim + ön kayıt — 2026-08-10
+- [x] **Kademe** — hero, model bileşenleri, açık olduğu kampüsler — 2026-08-10
+- [x] **Eğitim** — kademeler, model bileşenleri, ölçme değerlendirme, CTA — 2026-08-10
+- [x] **Hakkımızda** — kurumsal metin, vurgu paragrafları, etiketler — 2026-08-10
+- [x] **Vizyon Misyon** — kapak görseli, üç blok — 2026-08-10
+- [x] **Haberler / Duyurular** — tür bazlı süzme, paylaşılan sayfalama — 2026-08-10
+- [x] **Kariyer** — avantajlar, açık pozisyonlar, genel başvuru — 2026-08-10
+- [x] **Franchise** — destek paketi, dört adımlı süreç, başvuru — 2026-08-10
+- [x] **İletişim** — kanallar, kampüs kısayolları, bilgi formu, harita — 2026-08-10
 
 ### Faz 1 kapanış
 
-- [ ] Tüm sayfalarda tasarıma sadakat kontrolü (tarayıcıda `.dc.html` ile yan yana)
-- [ ] `npm run build` + `npm run lint` temiz
-- [ ] Metadata/başlıklar her sayfada doğru
+- [~] Tüm sayfalarda tasarıma sadakat kontrolü (tarayıcıda `.dc.html` ile yan yana)
+- [x] `npm run build` + `npm run lint` temiz — 2026-08-10
+- [x] Metadata/başlıklar her sayfada doğru (15 route curl ile doğrulandı) — 2026-08-10
+- [ ] Gerçek fotoğraflar geldiğinde yer tutucuların `next/image` ile değişmesi
+- [ ] Görsel karşılaştırma: tarayıcı önizlemesi bu oturumda çalışmadı, sayfalar
+      HTML düzeyinde doğrulandı — piksel karşılaştırması yapılmadı
 
 ---
 

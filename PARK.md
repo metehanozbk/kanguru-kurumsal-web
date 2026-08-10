@@ -8,17 +8,23 @@
 
 ## Şu An
 
-**Faz 1 · Adım 1 bitti, sıradaki Adım 2 (ortak kabuk).** (Son güncelleme: 2026-08-10)
+**Faz 1'in sayfa kapsamı bitti.** (Son güncelleme: 2026-08-10)
 
-Adım 0 doğrulaması yapıldı (App Router, Metadata API, `next/font/google`).
-`generateStaticParams` ve `next/image` bölümleri sıraları geldiğinde okunacak.
+Adım 0–5 tamamlandı: veri katmanı, ortak kabuk, 35 route ve tüm sayfa
+içerikleri tasarım paketine göre yazıldı. `next build` ve `eslint` temiz;
+15 route curl ile doğrulandı (200 + doğru başlık + doğru içerik).
 
-Adım 1 tamamlandı: tasarım tokenları, Montserrat, `lang="tr"` + metadata, `.ph`
-yardımcısı. `app/page.tsx` şu an **geçici bir doğrulama sayfası** — Adım 4'te
-gerçek Anasayfa yerine geçecek, kalıcı sanılmasın.
+**Kampüs ≠ kademe** ayrımı veri katmanının merkezinde: `/kampus/[slug]` ve
+`/kademe/[slug]` iki bağımsız route ailesi, ilişki tek yönlü türetiliyor.
+Mega menü her iki listeyi ayrı ayrı veriden çekiyor.
 
-**Sıradaki — Adım 2:** logonun `/public` altına indirilmesi, `TopBar`,
-`SiteHeader`, `MegaMenu`, `SiteFooter` ve kabuğun `app/layout.tsx`'e bağlanması.
+**Sıradaki iş — görsel sadakat turu.** Tarayıcı önizlemesi bu oturumda
+çalışmadı (port çakışması + izin kontrolü), bu yüzden sayfalar yalnızca HTML
+düzeyinde doğrulandı. `.dc.html` dosyalarıyla yan yana piksel karşılaştırması
+yapılmadı — bir sonraki oturumun ilk işi bu.
+
+Ardından: gerçek fotoğraflar geldiğinde yer tutucuların `next/image` ile
+değişmesi.
 
 ---
 

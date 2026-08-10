@@ -21,6 +21,7 @@
   --color-brand-deep: #8f0a50; /* açılır menü zemini */
   --color-brand-soft: #a51a5f; /* footer zemini */
   --color-ink-navy: #17224e; /* footer alt şeridi, sosyal daireler */
+  --color-amber: #f5921e; /* hızlı bağlantı kutuları */
 
   /* Yüzeyler ve metin */
   --color-surface: #f8f8f8;
@@ -83,7 +84,23 @@
   );
 }
 
-/* Kart hover'ında kenarlığın markaya dönmesi (CLAUDE.md › gölge yok). */
+/* WhatsApp düğmesinin dışa yayılan halkası. */
+@keyframes wa-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@utility animate-wa-pulse {
+  animation: wa-pulse 1.8s ease-out infinite;
+}
+
+/* Liste ve filtre kartlarında kenarlıkla ayrım; hover'da marka rengi. */
 @utility kart {
   background-color: var(--color-card);
   border: 1px solid var(--color-line);

@@ -1,98 +1,198 @@
-/**
- * GEÇİCİ — Adım 1 doğrulama sayfası.
- *
- * Tasarım tokenlarının, Montserrat'ın ve Türkçe karakterlerin doğru
- * çalıştığını gözle görmek için duruyor. Adım 4'te gerçek Anasayfa
- * (ManşetSlider, Kademeler, Haberler…) bunun yerine geçecek.
- */
+import Link from "next/link";
+import { HaberSeridi } from "@/components/home/HaberSeridi";
+import { ManseSlider } from "@/components/home/ManseSlider";
+import { BilgiAlFormu } from "@/components/form/BilgiAlFormu";
+import { Buton } from "@/components/ui/Buton";
+import { Icon } from "@/components/ui/Icon";
+import { Placeholder } from "@/components/ui/Placeholder";
+import { HIZLI_BAGLANTILAR } from "@/lib/data/kurum";
+import { ETKINLIKLER, icerikler } from "@/lib/data/icerikler";
+import { KADEMELER, VITRIN_KADEMELERI } from "@/lib/data/kademeler";
+import { MANSET_SLIDELARI } from "@/lib/data/kurumsal";
+import { tarihiBicimle } from "@/lib/tarih";
 
-const renkler = [
-  { ad: "Ana marka", kod: "#BC0D69", sinif: "bg-brand", beyazMetin: true },
-  { ad: "Turuncu", kod: "#FD4F01", sinif: "bg-orange", beyazMetin: true },
-  { ad: "Sarı", kod: "#fcbd0b", sinif: "bg-yellow", beyazMetin: false },
-  { ad: "Camgöbeği", kod: "#25c9d2", sinif: "bg-cyan", beyazMetin: false },
-  { ad: "Lacivert", kod: "#2553e6", sinif: "bg-navy", beyazMetin: true },
-];
+export default function Anasayfa() {
+  const vitrin = VITRIN_KADEMELERI.map((s) => KADEMELER.find((k) => k.slug === s)!);
 
-export default function Home() {
   return (
-    <main className="mx-auto w-full max-w-content px-8 py-16">
-      <p className="text-sm font-semibold tracking-widest text-brand uppercase">
-        Adım 1 · Tasarım sistemi temeli
-      </p>
-      <h1 className="mt-3 text-4xl font-extrabold text-ink">
-        Kanguru Okulları
-      </h1>
-      <p className="mt-3 max-w-2xl text-lg text-muted">
-        Bu sayfa geçicidir. Amacı Montserrat&apos;ın, renk tokenlarının ve
-        Türkçe karakterlerin doğrulanması: şğüşıöç İIĞÜŞÖÇ — çiğdem, ışık,
-        öğrenci, Şükrü.
-      </p>
+    <>
+      <ManseSlider slides={MANSET_SLIDELARI} />
 
-      {/* Ağırlık ekseni — 400'den 800'e */}
-      <section className="mt-12 rounded-lg border border-line bg-card p-8">
-        <h2 className="text-xs font-bold tracking-widest text-muted uppercase">
-          Tipografi ağırlıkları
-        </h2>
-        <div className="mt-4 space-y-1">
-          <p className="text-2xl font-normal">400 · Öğrencilerimizin ışığı</p>
-          <p className="text-2xl font-medium">500 · Öğrencilerimizin ışığı</p>
-          <p className="text-2xl font-semibold">600 · Öğrencilerimizin ışığı</p>
-          <p className="text-2xl font-bold">700 · Öğrencilerimizin ışığı</p>
-          <p className="text-2xl font-extrabold">800 · Öğrencilerimizin ışığı</p>
-        </div>
-      </section>
-
-      {/* Renk tokenları */}
-      <section className="mt-8">
-        <h2 className="text-xs font-bold tracking-widest text-muted uppercase">
-          Renk tokenları
-        </h2>
-        <div className="mt-4 grid grid-cols-5 gap-4">
-          {renkler.map((renk) => (
-            <div
-              key={renk.kod}
-              className="overflow-hidden rounded-lg border border-line bg-card"
+      {/* Kademe kartları — magenta bandın üzerine taşarak oturur */}
+      <section className="bg-card">
+        <div className="h-[220px] bg-brand" />
+        <div className="mx-auto -mt-40 grid max-w-content grid-cols-4 gap-[26px] px-8">
+          {vitrin.map((k) => (
+            <Link
+              key={k.slug}
+              href={`/kademe/${k.slug}`}
+              className="flex h-full flex-col overflow-hidden rounded-md bg-card shadow-[0_10px_34px_rgb(33_29_36_/_0.16)] transition-transform hover:-translate-y-1"
             >
-              <div
-                className={`${renk.sinif} flex h-24 items-end p-3 ${
-                  renk.beyazMetin ? "text-white" : "text-ink"
-                }`}
-              >
-                <span className="text-xs font-semibold">{renk.kod}</span>
-              </div>
-              <p className="border-t border-line p-3 text-sm font-medium">
-                {renk.ad}
-              </p>
-            </div>
+              <Placeholder
+                not={`${k.ad.toLocaleLowerCase("tr-TR")} öğrenci fotoğrafı — 600×720`}
+                className="min-h-[300px] flex-1"
+              />
+              <span className="flex min-h-[84px] items-center justify-center bg-brand px-3 py-4 text-center text-[17px] leading-[1.3] font-extrabold tracking-[.05em] text-white">
+                {k.ad.toLocaleUpperCase("tr-TR")}
+              </span>
+            </Link>
           ))}
         </div>
-        <p className="mt-3 text-sm text-muted">
-          Sarı zemin üzerinde koyu metin kullanılıyor — beyaz metin yasak,
-          kontrast yetersiz.
-        </p>
       </section>
 
-      {/* Kenarlık, hover ve yer tutucu */}
-      <section className="mt-8 grid grid-cols-3 gap-6">
-        <div className="rounded-lg border border-line bg-card p-6 transition-colors hover:border-brand">
-          <h3 className="font-bold">Kart · hover kenarlığı</h3>
-          <p className="mt-2 text-sm text-muted">
-            Üzerine gelin: kenarlık magentaya döner. Gölge yok, ayrım
-            kenarlıkla.
-          </p>
+      {/* Parlak Bir Gelecek + Etkinlikler */}
+      <section className="bg-card">
+        <div className="mx-auto grid max-w-content grid-cols-2 items-start gap-20 px-8 py-24">
+          <div>
+            <h2 className="mb-[30px] text-[46px] leading-[1.12] font-extrabold tracking-[-.02em] text-brand">
+              Parlak Bir Gelecek
+            </h2>
+            <p className="mb-[22px] text-base leading-[1.9] text-pretty text-[#4a4550]">
+              Kanguru Koleji; girişimcilik vizyonu ile ön plana çıkmış, eğitime önem veren kişilerin
+              bir araya gelerek oluşturduğu yapılanmadır. Toplumsal kimliği ile örnek gösterilen
+              yöneticilerin ülkemizin eğitim ihtiyaçlarına cevap veren bir eğitim kurumudur.
+            </p>
+            <p className="text-base leading-[1.9] text-pretty text-[#4a4550]">
+              Kanguru Koleji&apos;nde dinamik, heyecanlı, üretken, bireysel hedefleri olan, bu
+              hedeflerini evrensel vizyon ile birleştirebilen gelişime açık bireyler yetiştirme
+              konusundaki coşkumuzu hissederek geleceğini bizimle paylaşacak öğrencilerimize itibarlı
+              bir gelecek sunmaya hazırız.
+            </p>
+            <Buton href="/hakkimizda" className="mt-[30px]">
+              Devamını Gör
+            </Buton>
+          </div>
+
+          <div className="rounded-lg border border-[#f0eef1] bg-card px-[34px] py-9 shadow-[0_8px_30px_rgb(33_29_36_/_0.07)]">
+            <div className="mb-[26px] flex items-baseline justify-between gap-5">
+              <h2 className="text-[32px] font-extrabold tracking-[-.01em] text-gold">Etkinlikler</h2>
+              <Link href="/haberler" className="text-[13.5px] font-semibold text-gold hover:text-brand">
+                Tüm Etkinlikleri Gör
+              </Link>
+            </div>
+            <div className="grid gap-[22px]">
+              {ETKINLIKLER.map((e) => (
+                <Link
+                  key={e.baslik}
+                  href="/haberler"
+                  className="grid grid-cols-[96px_1fr] items-start gap-5 border-b border-[#f0eef1] pb-5"
+                >
+                  <Placeholder className="h-[76px] rounded-md" />
+                  <span>
+                    <span className="mb-[7px] flex gap-4 text-[12.5px] font-semibold text-faint">
+                      <span className="text-gold">{tarihiBicimle(e.tarih)}</span>
+                      <span>Kanguru Okulları</span>
+                    </span>
+                    <span className="mb-[5px] block text-[16.5px] font-extrabold tracking-[.02em] text-brand">
+                      {e.baslik}
+                    </span>
+                    <span className="block text-[13px] leading-[1.6] text-faint">{e.ozet}</span>
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
-        <div className="rounded-lg border border-line bg-card p-6">
-          <h3 className="font-bold">Bağlantı hover</h3>
-          <p className="mt-2 text-sm text-muted">
-            <a href="#" className="font-semibold underline">
-              Bu bağlantının
-            </a>{" "}
-            üzerine gelin — turuncuya döner.
-          </p>
-        </div>
-        <div className="ph aspect-[4/3] rounded-lg" />
       </section>
-    </main>
+
+      <HaberSeridi icerikler={icerikler()} />
+
+      {/* Video + Biz Sizi Arayalım */}
+      <section className="bg-ink-navy">
+        <div className="grid min-h-[640px] grid-cols-2">
+          <div className="ph relative flex items-center justify-center">
+            <span className="absolute bottom-4 left-5 font-mono text-[11.5px] text-faint">
+              tanıtım videosu kapağı / kampüs fotoğrafı
+            </span>
+            <span className="flex flex-col items-center gap-[34px]">
+              <a
+                href="https://www.youtube.com/@Kanguruokullari"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Tanıtım videosunu oynat"
+                className="flex size-[130px] items-center justify-center rounded-full bg-gold text-[38px] text-brand shadow-[0_12px_40px_rgb(33_29_36_/_0.25)] transition-transform hover:scale-105 hover:text-brand"
+              >
+                ▶
+              </a>
+              <a
+                href="https://www.youtube.com/@Kanguruokullari"
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-md bg-gold px-[30px] py-4 text-[15px] font-bold text-white hover:text-white hover:opacity-90"
+              >
+                Tüm Videolar
+              </a>
+            </span>
+          </div>
+
+          <div className="flex items-center justify-center px-[60px] py-[70px]">
+            <BilgiAlFormu />
+          </div>
+        </div>
+      </section>
+
+      {/* Akademik Eğitim + Başarılar */}
+      <section id="neden" className="bg-card">
+        <div className="mx-auto max-w-content px-8 py-24">
+          <div className="grid grid-cols-2 overflow-hidden rounded-lg">
+            <div className="bg-brand px-[60px] pt-16 pb-[68px] text-white">
+              <h2 className="mb-[18px] text-[32px] font-extrabold tracking-[-.01em]">
+                Akademik Eğitim
+              </h2>
+              <p className="mb-[34px] text-[15.5px] leading-[1.8] text-pretty text-white/90">
+                Eğitim sistemimizle; anlayan, saygı gösteren örf adet ve geleneklere sahip çıkabilen,
+                küçük yetişkinler eğitmek amaçlanır.
+              </p>
+              <Buton href="/egitim">Devamını Gör</Buton>
+            </div>
+            <div className="bg-brand-deep px-[60px] pt-16 pb-[68px] text-white">
+              <h2 className="mb-[18px] text-[32px] font-extrabold tracking-[-.01em]">
+                Kanguru Başarıları
+              </h2>
+              <p className="mb-[34px] text-[15.5px] leading-[1.8] text-pretty text-white/90">
+                Kanguru Okulları kurulduğu günden itibaren birçok alanda başarılı öğrenci yetiştirmiş,
+                alanlarında en iyi üniversitelere yerleştirmiştir.
+              </p>
+              <Buton href="/hakkimizda">Devamını Gör</Buton>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Hızlı bağlantılar */}
+      <section className="bg-card">
+        <div className="mx-auto max-w-content px-8 pt-5 pb-[110px]">
+          <h2 className="mb-14 text-center text-[46px] leading-[1.12] font-extrabold tracking-[-.02em] text-brand">
+            Hızlı Bağlantılar
+          </h2>
+          <div className="grid grid-cols-6 gap-[26px]">
+            {HIZLI_BAGLANTILAR.map((q) => {
+              const icerik = (
+                <>
+                  <span className="flex min-h-[118px] flex-1 items-center justify-center text-amber">
+                    <Icon ad={q.ikon} size={40} />
+                  </span>
+                  <span className="flex min-h-[60px] items-center justify-center bg-amber px-2.5 py-3.5 text-center text-[15px] leading-[1.35] font-bold text-white">
+                    {q.ad}
+                  </span>
+                </>
+              );
+              const sinif =
+                "flex h-full flex-col overflow-hidden rounded-sm bg-card shadow-[0_2px_12px_rgb(33_29_36_/_0.1)] transition-transform hover:-translate-y-1";
+
+              return q.dis ? (
+                <a key={q.ad} href={q.href} target="_blank" rel="noreferrer" className={sinif}>
+                  {icerik}
+                </a>
+              ) : (
+                <Link key={q.ad} href={q.href} className={sinif}>
+                  {icerik}
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

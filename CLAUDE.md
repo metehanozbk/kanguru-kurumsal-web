@@ -46,9 +46,13 @@ Veri katmanı (Faz 2): **PostgreSQL 18** · **Prisma 7.9** · Auth.js + TOTP · 
 
 Kurallar:
 
+Ek tonlar (güncel pakette var, README'de yok): altın `#e6a600` (menü/footer hover, buton), açılır menü zemini `#8f0a50`, footer zemini `#a51a5f`, koyu lacivert `#17224e`, kırmızı `#ff443a`, hızlı bağlantı turuncusu `#f5921e`, çip kenarlığı `#e2dfe5`, soluk metin `#8f8a94`, yer tutucu `#f1f0f2`.
+
+Kurallar:
+
 - **Sarı (`#fcbd0b`) zemin üzerine beyaz metin yasak** — kontrast yetersiz, koyu metin kullanılır.
-- **Gölge yok**, ayrım kenarlıkla yapılır. Hover'da kenarlık `#BC0D69` olur.
-- Bağlantı hover rengi `#FD4F01`.
+- **Kart ayrımı:** liste/filtre kartlarında kenarlık (`#ebebeb`, hover'da `#BC0D69`); anasayfadaki vitrin kartlarında güncel paketin yumuşak gölgeleri kullanılır. Devir README'sinin "gölge yok" kuralı bu pakette geçerliliğini yitirdi.
+- Genel bağlantı hover rengi `#BC0D69`; menü ve footer içinde altın `#e6a600`.
 - İçerik genişliği `1440px` (header/üst bar `1660px`), yatay iç boşluk `32px`.
 
 ## Tipografi

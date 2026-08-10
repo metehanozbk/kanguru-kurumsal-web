@@ -1,9 +1,27 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 
-/** Sağ altta sabit duran WhatsApp ve yukarı çık düğmeleri. */
+/** Yukarı çık düğmesinin belirmesi için gereken kaydırma miktarı. */
+const ESIK = 400;
+
+/**
+ * Sağ altta sabit duran WhatsApp ve yukarı çık düğmeleri.
+ *
+ * WhatsApp her zaman görünür; yukarı çık düğmesi canlı sitedeki gibi sayfa
+ * başında gizli, aşağı kaydırılınca yumuşakça belirir.
+ */
 export function SabitAksiyonlar() {
+  const [gorunur, setGorunur] = useState(false);
+
+  useEffect(() => {
+    const kaydir = () => setGorunur(window.scrollY > ESIK);
+    kaydir();
+    window.addEventListener("scroll", kaydir, { passive: true });
+    return () => window.removeEventListener("scroll", kaydir);
+  }, []);
+
   return (
     <div className="fixed right-[26px] bottom-[26px] z-60 flex flex-col items-center gap-3.5">
       <span className="relative flex size-[62px] items-center justify-center">
@@ -28,7 +46,11 @@ export function SabitAksiyonlar() {
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         aria-label="Sayfanın başına dön"
-        className="flex size-[46px] cursor-pointer items-center justify-center rounded-lg bg-gold text-white shadow-[0_8px_24px_rgb(33_29_36_/_0.2)] hover:opacity-90"
+        tabIndex={gorunur ? 0 : -1}
+        aria-hidden={!gorunur}
+        className={`flex size-[46px] cursor-pointer items-center justify-center rounded-lg bg-amber text-white shadow-[0_8px_24px_rgb(33_29_36_/_0.2)] transition-all duration-[400ms] ease-linear hover:bg-ink-navy ${
+          gorunur ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0"
+        }`}
       >
         <Icon ad="yukari" size={19} />
       </button>

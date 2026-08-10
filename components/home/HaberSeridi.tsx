@@ -60,13 +60,14 @@ export function HaberSeridi({ icerikler }: { icerikler: Icerik[] }) {
             <Link
               key={h.slug}
               href={h.tur === "Haber" ? "/haberler" : "/duyurular"}
-              className="block overflow-hidden rounded-lg bg-card shadow-[0_6px_24px_rgb(33_29_36_/_0.06)] transition-transform hover:-translate-y-1"
+              className="group block overflow-hidden rounded-lg bg-card shadow-[0_6px_24px_rgb(33_29_36_/_0.06)]"
             >
               <KartGorseli
                 gorsel={h.gorsel}
                 alt={h.baslik}
                 not="haber görseli — 800×560"
                 sizes="440px"
+                zoom="cok"
                 className="h-[230px]"
               />
               <span className="block px-7 pt-[26px] pb-[30px]">
@@ -81,7 +82,7 @@ export function HaberSeridi({ icerikler }: { icerikler: Icerik[] }) {
                   </span>
                 </span>
                 <span
-                  className={`mb-2.5 block text-xl leading-[1.35] font-extrabold tracking-[-.01em] ${AKSAN_METIN[h.aksan]}`}
+                  className={`mb-2.5 block text-xl leading-[1.35] font-extrabold tracking-[-.01em] transition-colors duration-[400ms] ease-linear group-hover:text-amber ${AKSAN_METIN[h.aksan]}`}
                 >
                   {h.baslik}
                 </span>

@@ -28,16 +28,16 @@ export default function Anasayfa() {
             <Link
               key={k.slug}
               href={`/kademe/${k.slug}`}
-              className="flex h-full flex-col overflow-hidden rounded-md bg-card shadow-[0_10px_34px_rgb(33_29_36_/_0.16)] transition-transform hover:-translate-y-1"
+              className="group flex h-full flex-col overflow-hidden rounded-md bg-card shadow-[0_10px_34px_rgb(33_29_36_/_0.16)]"
             >
               {k.gorsel ? (
-                <span className="relative block min-h-[300px] flex-1">
+                <span className="relative block min-h-[300px] flex-1 overflow-hidden">
                   <Image
                     src={k.gorsel}
                     alt={`${k.ad} öğrencisi`}
                     fill
                     sizes="340px"
-                    className="object-cover"
+                    className="object-cover transition-transform duration-300 ease-linear group-hover:scale-[1.05]"
                     priority
                   />
                 </span>
@@ -47,7 +47,7 @@ export default function Anasayfa() {
                   className="min-h-[300px] flex-1"
                 />
               )}
-              <span className="flex min-h-[84px] items-center justify-center bg-brand px-3 py-4 text-center text-[17px] leading-[1.3] font-extrabold tracking-[.05em] text-white">
+              <span className="flex min-h-[84px] items-center justify-center bg-brand px-3 py-4 text-center text-[17px] leading-[1.3] font-extrabold tracking-[.05em] text-white transition-colors duration-200 ease-in-out group-hover:bg-amber">
                 {k.ad.toLocaleUpperCase("tr-TR")}
               </span>
             </Link>
@@ -201,7 +201,7 @@ export default function Anasayfa() {
             {HIZLI_BAGLANTILAR.map((q) => {
               const icerik = (
                 <>
-                  <span className="flex min-h-[118px] flex-1 items-center justify-center text-amber">
+                  <span className="flex min-h-[118px] flex-1 items-center justify-center text-amber transition-colors duration-200 ease-in-out group-hover:text-white">
                     <Icon ad={q.ikon} size={40} />
                   </span>
                   <span className="flex min-h-[60px] items-center justify-center bg-amber px-2.5 py-3.5 text-center text-[15px] leading-[1.35] font-bold text-white">
@@ -209,8 +209,10 @@ export default function Anasayfa() {
                   </span>
                 </>
               );
+              // Canlı sitedeki `.baglanti:hover` — zemin magentaya döner,
+              // ikon beyazlar. Alt şerit turuncu kalır.
               const sinif =
-                "flex h-full flex-col overflow-hidden rounded-sm bg-card shadow-[0_2px_12px_rgb(33_29_36_/_0.1)] transition-transform hover:-translate-y-1";
+                "group flex h-full flex-col overflow-hidden rounded-sm bg-card shadow-[0_2px_12px_rgb(33_29_36_/_0.1)] transition-colors duration-200 ease-in-out hover:bg-brand";
 
               return q.dis ? (
                 <a key={q.ad} href={q.href} target="_blank" rel="noreferrer" className={sinif}>

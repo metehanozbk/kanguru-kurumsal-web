@@ -22,13 +22,14 @@ export function IcerikListesi({ icerikler }: { icerikler: Icerik[] }) {
           <Link
             key={i.slug}
             href={i.tur === "Haber" ? "/haberler" : "/duyurular"}
-            className="kart block overflow-hidden rounded-lg"
+            className="kart group block overflow-hidden rounded-lg"
           >
             <KartGorseli
               gorsel={i.gorsel}
               alt={i.baslik}
               not="görsel — 800×560"
               sizes="440px"
+              zoom="cok"
               className="h-[210px]"
             />
             <span className="block px-7 pt-6 pb-7">
@@ -43,7 +44,7 @@ export function IcerikListesi({ icerikler }: { icerikler: Icerik[] }) {
                 </span>
               </span>
               <span
-                className={`mb-2.5 block text-[19px] leading-[1.35] font-extrabold tracking-[-.01em] ${AKSAN_METIN[i.aksan]}`}
+                className={`mb-2.5 block text-[19px] leading-[1.35] font-extrabold tracking-[-.01em] transition-colors duration-[400ms] ease-linear group-hover:text-amber ${AKSAN_METIN[i.aksan]}`}
               >
                 {i.baslik}
               </span>

@@ -100,6 +100,21 @@
   animation: wa-pulse 1.8s ease-out infinite;
 }
 
+/* Header aşağı kaydırınca üstten kayarak yapışır (canlı sitedeki `sticky`
+   keyframe'i). Canlıdaki 2sn çok yavaş kaldığı için 0.4sn'ye çekildi. */
+@keyframes header-in {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@utility animate-header-in {
+  animation: header-in 400ms ease;
+}
+
 /* Liste ve filtre kartlarında kenarlıkla ayrım; hover'da marka rengi. */
 @utility kart {
   background-color: var(--color-card);

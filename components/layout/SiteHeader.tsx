@@ -3,20 +3,21 @@ import Link from "next/link";
 import { Icon } from "@/components/ui/Icon";
 import { MegaMenu } from "./MegaMenu";
 import { TopBar } from "./TopBar";
+import { YapiskanHeader } from "./YapiskanHeader";
 import { ANA_MENU } from "@/lib/data/navigasyon";
 import { KURUM } from "@/lib/data/kurum";
 
 /**
- * Üst bar + sticky beyaz header.
+ * Üst bar + aşağı kaydırınca yapışan beyaz header.
  *
- * Sadece açılır menü etkileşimi client'ta çalışır (`MegaMenu`); logo, arama
- * ve kabuk sunucu bileşeni olarak kalır.
+ * Yalnızca açılır menü ve yapışma davranışı client'ta çalışır (`MegaMenu`,
+ * `YapiskanHeader`); logo, arama ve kabuk sunucu bileşeni olarak kalır.
  */
 export function SiteHeader() {
   return (
     <>
       <TopBar />
-      <header className="sticky top-0 z-50 bg-card shadow-[0_1px_0_rgb(33_29_36_/_0.07)]">
+      <YapiskanHeader>
         <div className="mx-auto flex max-w-wide items-stretch gap-10 px-8 py-5">
           <Link href="/" className="flex shrink-0 items-center" aria-label={`${KURUM.ad} — Anasayfa`}>
             <Image
@@ -39,7 +40,7 @@ export function SiteHeader() {
             <Icon ad="ara" size={22} />
           </Link>
         </div>
-      </header>
+      </YapiskanHeader>
     </>
   );
 }

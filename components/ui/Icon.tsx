@@ -35,6 +35,9 @@ const YOLLAR: Record<IkonAdi, { d: string; dolgu?: boolean }[]> = {
   konum: [
     { d: "M12 2c-3.87 0-7 3.13-7 7 0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z", dolgu: true },
   ],
+  takvim: [
+    { d: "M7 2v2H4a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-3V2h-2v2H9V2H7ZM5 9h14v10H5V9Zm2 2v2h2v-2H7Zm4 0v2h2v-2h-2Zm4 0v2h2v-2h-2ZM7 15v2h2v-2H7Zm4 0v2h2v-2h-2Z", dolgu: true },
+  ],
   ara: [
     { d: "M10 3a7 7 0 1 0 4.19 12.6l4.6 4.6a1 1 0 0 0 1.42-1.42l-4.6-4.6A7 7 0 0 0 10 3Zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z", dolgu: true },
   ],

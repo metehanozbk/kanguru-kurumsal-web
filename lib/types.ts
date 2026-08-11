@@ -185,6 +185,7 @@ export type IkonAdi =
   | "telefon"
   | "eposta"
   | "konum"
+  | "takvim"
   | "ara"
   | "ok-sag"
   | "ok-sol"

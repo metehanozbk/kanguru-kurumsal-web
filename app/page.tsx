@@ -57,18 +57,28 @@ export default function Anasayfa() {
 
       {/* Parlak Bir Gelecek + Etkinlikler */}
       <section className="relative overflow-hidden bg-card">
-        {/* Canlı sitedeki dekoratif öğrenci grubu — sol alt köşe, 332×263 */}
-        <Image
-          src="/dekor/ogrenci-grubu.png"
-          alt=""
+        {/* Canlıdaki `.about-bg`: bölümün sağ alt köşesine yaslanan %52
+            genişliğinde öğrenci fotoğrafı. Etkinlik kartının arkasından geçer,
+            alt %40'ı beyaza eriyerek bölüm zeminine karışır. */}
+        <div
           aria-hidden
-          width={332}
-          height={263}
-          className="pointer-events-none absolute bottom-0 left-0 select-none"
-        />
-        {/* Alt boşluk dekoratif görselin bandını açıyor — canlıda bölüm daha uzun
-            olduğu için görsel metnin altında kalıyor, burada elle yer açılmalı. */}
-        <div className="relative mx-auto grid max-w-content grid-cols-2 items-start gap-20 px-8 pt-24 pb-[240px]">
+          className="pointer-events-none absolute right-0 bottom-0 w-[52%] select-none"
+        >
+          <Image
+            src="/dekor/ogrenci-grubu.png"
+            alt=""
+            width={922}
+            height={731}
+            sizes="52vw"
+            className="w-full"
+          />
+          {/* `from-transparent` yerine `from-card/0` — saydam siyahtan beyaza
+              geçiş oklab'da griye sapıyor, saydam beyazdan geçiş temiz eriyor. */}
+          <span className="absolute inset-0 bg-linear-to-b from-card/0 from-60% to-card" />
+        </div>
+        {/* İçerik görselin üstünde kalsın diye `relative` — negatif z-index
+            kullanılmıyor, bölümün kendi beyaz zemini görseli yutardı. */}
+        <div className="relative mx-auto grid max-w-content grid-cols-2 items-start gap-20 px-8 pt-24 pb-[120px]">
           <div>
             <h2 className="mb-[30px] text-[46px] leading-[1.12] font-extrabold tracking-[-.02em] text-brand">
               Parlak Bir Gelecek
@@ -89,40 +99,54 @@ export default function Anasayfa() {
             </Buton>
           </div>
 
-          <div className="rounded-lg border border-[#f0eef1] bg-card px-[34px] py-9 shadow-[0_8px_30px_rgb(33_29_36_/_0.07)]">
-            <div className="mb-[26px] flex items-baseline justify-between gap-5">
-              <h2 className="text-[32px] font-extrabold tracking-[-.01em] text-gold">Etkinlikler</h2>
-              <Link href="/haberler" className="text-[13.5px] font-semibold text-gold hover:text-brand">
+          {/* Canlıdaki `.about-event` kartı: köşe yarıçapı ve kenarlık yok, tek
+              işi geniş ve çok yumuşak bir gölge (191px yayılma). Zemin %95 opak
+              beyaz — arkadaki dekoratif görsel karttan hafifçe sızıyor. */}
+          <div className="bg-card/95 px-[70px] pt-[65px] pb-[37px] shadow-[0_0_191px_rgb(0_0_0_/_0.06)]">
+            <div className="flex flex-wrap items-center justify-between gap-5 pb-[5px]">
+              <h2 className="text-[36px] leading-[1.2] font-bold text-amber">Etkinlikler</h2>
+              <Link
+                href="/haberler"
+                className="text-sm text-amber transition-colors duration-150 ease-linear hover:text-brand-soft hover:underline"
+              >
                 Tüm Etkinlikleri Gör
               </Link>
             </div>
-            <div className="grid gap-[22px]">
+            {/* Ayraç `li` üzerinde: bağlantı kendi `li`'sinin tek çocuğu olduğu
+                için `last:` varyantı bağlantıda her satıra uyar, sonuncuya değil. */}
+            <ul>
               {ETKINLIKLER.map((e) => (
-                <Link
-                  key={e.baslik}
-                  href="/haberler"
-                  className="group grid grid-cols-[96px_1fr] items-start gap-5 border-b border-[#f0eef1] pb-5"
-                >
-                  <KartGorseli
-                    gorsel={e.gorsel}
-                    alt={e.baslik}
-                    not=""
-                    sizes="96px"
-                    className="h-[76px] rounded-md"
-                  />
-                  <span>
-                    <span className="mb-[7px] flex gap-4 text-[12.5px] font-semibold text-faint">
-                      <span className="text-gold">{tarihiBicimle(e.tarih)}</span>
-                      <span>Kanguru Okulları</span>
+                <li key={e.baslik} className="border-b border-[#cecece] last:border-b-0">
+                  <Link href="/haberler" className="group flex items-center py-[25px]">
+                    <KartGorseli
+                      gorsel={e.gorsel}
+                      alt={e.baslik}
+                      not=""
+                      sizes="100px"
+                      className="size-[100px] shrink-0"
+                    />
+                    <span className="block pl-[25px]">
+                      <span className="flex flex-wrap items-center text-sm text-[#8a8a8a]">
+                        {/* Canlıda ikonlar 20px'lik sabit bir kutuda ortalanıyor —
+                            takvim ve pin farklı genişlikte olduğu için metinler hizalı kalsın. */}
+                        <span className="inline-flex items-center gap-[3px]">
+                          <Icon ad="takvim" size={14} className="w-5 shrink-0 text-amber" />
+                          {tarihiBicimle(e.tarih)}
+                        </span>
+                        <span className="inline-flex items-center gap-[3px] pl-4">
+                          <Icon ad="konum" size={14} className="w-5 shrink-0 text-amber" />
+                          Kanguru Okulları
+                        </span>
+                      </span>
+                      <span className="block pt-[5px] pb-[10px] text-[18px] leading-[1.2] font-bold text-brand-soft transition-colors duration-[400ms] ease-linear group-hover:text-amber">
+                        {e.baslik}
+                      </span>
+                      <span className="block text-sm leading-[20px] text-[#505050]">{e.ozet}</span>
                     </span>
-                    <span className="mb-[5px] block text-[16.5px] font-extrabold tracking-[.02em] text-brand transition-colors duration-[400ms] ease-linear group-hover:text-amber">
-                      {e.baslik}
-                    </span>
-                    <span className="block text-[13px] leading-[1.6] text-faint">{e.ozet}</span>
-                  </span>
-                </Link>
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
       </section>

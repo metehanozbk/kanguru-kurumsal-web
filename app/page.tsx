@@ -101,8 +101,14 @@ export default function Anasayfa() {
 
           {/* Canlıdaki `.about-event` kartı: köşe yarıçapı ve kenarlık yok, tek
               işi geniş ve çok yumuşak bir gölge (191px yayılma). Zemin %95 opak
-              beyaz — arkadaki dekoratif görsel karttan hafifçe sızıyor. */}
-          <div className="bg-card/95 px-[70px] pt-[65px] pb-[37px] shadow-[0_0_191px_rgb(0_0_0_/_0.06)]">
+              beyaz — arkadaki dekoratif görsel karttan hafifçe sızıyor.
+
+              Genişlik canlının 570px'ine sabit: arkadaki fotoğraf ekran kenarına
+              yaslı olduğu için kart ızgara kolonunu (648px) doldurursa fotoğrafın
+              üstüne canlıdan 100px fazla biniyor ve sağdaki figürü örtüyordu.
+              Sabit genişlik hem örtüşmeyi hem de kart içi ölçüleri (70px dolgu +
+              430px içerik) canlıyla eşitliyor. */}
+          <div className="w-full max-w-[570px] bg-card/95 px-[70px] pt-[65px] pb-[37px] shadow-[0_0_191px_rgb(0_0_0_/_0.06)]">
             <div className="flex flex-wrap items-center justify-between gap-5 pb-[5px]">
               <h2 className="text-[36px] leading-[1.2] font-bold text-amber">Etkinlikler</h2>
               <Link

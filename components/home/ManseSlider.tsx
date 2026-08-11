@@ -15,8 +15,12 @@ import type { Slide } from "@/lib/types";
  *
  * Navigasyon yalnızca iki çıplak ok — tasarım paketinde nokta göstergesi yok,
  * canlı sitede ise hiç kontrol yok. Ortası paket lehine karara bağlandı.
- * Gerçek görseller 1920×640 ve yazıları içine gömülü geliyor; bu yüzden
- * canlı sitedeki %40 koyu katman uygulanmıyor.
+ *
+ * Görseller 1920×650 ve yazıları içine gömülü geliyor. Bu iki karara yol açtı:
+ * canlıdaki %40 koyu katman uygulanmıyor, ve yükseklik canlıdaki gibi sabit
+ * 650px değil görselin en-boy oranı. Canlı sabit yükseklik + `cover` kullandığı
+ * için 1920px'ten dar her ekranda manşeti yanlardan kırpıyor (1400px'te her
+ * yandan 245px) — gömülü yazıda bu doğrudan içerik kaybı demek.
  */
 export function ManseSlider({
   slides,
@@ -53,7 +57,10 @@ export function ManseSlider({
   }
 
   return (
-    <section aria-label="Manşet" className="relative h-[640px] overflow-hidden bg-brand">
+    <section
+      aria-label="Manşet"
+      className="relative aspect-[1920/650] w-full overflow-hidden bg-brand"
+    >
       {slides.map((s, i) => (
         <Link
           key={s.gorselNotu}

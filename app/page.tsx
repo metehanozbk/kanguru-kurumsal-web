@@ -159,35 +159,46 @@ export default function Anasayfa() {
 
       <HaberSeridi icerikler={icerikler()} />
 
-      {/* Video + Biz Sizi Arayalım */}
-      <section className="bg-ink-navy">
-        <div className="grid min-h-[640px] grid-cols-2">
-          <div className="ph relative flex items-center justify-center">
-            <span className="absolute bottom-4 left-5 font-mono text-[11.5px] text-faint">
-              tanıtım videosu kapağı / kampüs fotoğrafı
-            </span>
-            <span className="flex flex-col items-center gap-[34px]">
-              <a
-                href="https://www.youtube.com/@Kanguruokullari"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Tanıtım videosunu oynat"
-                className="flex size-[130px] items-center justify-center rounded-full bg-gold text-[38px] text-brand shadow-[0_12px_40px_rgb(33_29_36_/_0.25)] transition-transform hover:scale-105 hover:text-brand"
-              >
-                ▶
-              </a>
-              <a
-                href="https://www.youtube.com/@Kanguruokullari"
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-md bg-gold px-[30px] py-4 text-[15px] font-bold text-white hover:text-white hover:opacity-90"
-              >
-                Tüm Videolar
-              </a>
-            </span>
+      {/* Video + Biz Sizi Arayalım
+          Canlıdaki `.bg_cover` bölümü: kampüs binası fotoğrafı bölümün tamamına
+          `cover` yayılıyor, üzerinde koyu katman yok. Oynat düğmesi ve form
+          doğrudan fotoğrafın üstünde duruyor. */}
+      <section className="relative">
+        <Image
+          src="/dekor/kampus-binasi.jpg"
+          alt=""
+          aria-hidden
+          fill
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        {/* Yükseklik canlının 755px'ine sabit: `cover` kırpması bölüm boyuna
+            bağlı, daha alçak bir bölümde bina fotoğrafı yanlardan değil boydan
+            kırpılıp farklı kadrajlanıyordu. */}
+        <div className="relative mx-auto grid min-h-[755px] max-w-content grid-cols-2 items-center px-8 pt-[60px] pb-[110px]">
+          {/* Canlıda blok kolonun solundan 80px içeride; oynat düğmesi bunun
+              üstüne 30px daha alıyor, "Tüm Videolar" düğmesi almıyor. */}
+          <div className="flex flex-col items-start gap-[30px] pl-[80px]">
+            <a
+              href="https://www.youtube.com/@Kanguruokullari"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Tanıtım videosunu oynat"
+              className="ml-[30px] flex size-[120px] items-center justify-center rounded-full bg-amber text-[28px] text-brand-soft shadow-[0_12px_40px_rgb(33_29_36_/_0.25)] transition-transform hover:scale-105 hover:text-brand-soft"
+            >
+              ▶
+            </a>
+            <a
+              href="https://www.youtube.com/@Kanguruokullari"
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-[5px] border border-amber bg-amber px-5 text-sm leading-[45px] font-bold text-white transition-colors duration-[400ms] ease-in-out hover:border-brand-soft hover:bg-brand-soft hover:text-white"
+            >
+              Tüm Videolar
+            </a>
           </div>
 
-          <div className="flex items-center justify-center px-[60px] py-[70px]">
+          <div className="flex items-center justify-center">
             <BilgiAlFormu />
           </div>
         </div>

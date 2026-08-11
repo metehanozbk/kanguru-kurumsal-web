@@ -33,8 +33,9 @@ alındı: 10 manşet, 4 kademe kartı, 6 haber/duyuru, 3 etkinlik, dekoratif ö�
 grubu, favicon, OG görseli, footer ajans logosu. Üst bar/WhatsApp PNG ikonları
 alınmadı — projede inline SVG seti var.
 
-Karara bağlananlar: video bölümü zemini paket lehine düz lacivert kaldı
-(canlıdaki `bg-1.jpg` kullanılmadı); uydurma 7 içerikte yer tutucu korundu.
+Uydurma 7 içerikte yer tutucu korundu. Video bölümü zemini önce paket lehine
+düz lacivert bırakılmıştı; 2026-08-11'de karar değişti ve canlıdaki `bg-1.jpg`
+kampüs binası fotoğrafı `public/dekor/kampus-binasi.jpg` olarak alındı.
 
 **Animasyonlar da canlı siteden alındı.** Kart hover dili paketin
 `translateY(-4px)`'inden canlının görsel zoom'una çevrildi (bilinçli sapma).

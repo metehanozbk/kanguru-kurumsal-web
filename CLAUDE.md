@@ -51,8 +51,8 @@ Ek tonlar (güncel pakette var, README'de yok): altın `#e6a600` (menü/footer h
 > Footer zemini, koyu lacivert ve açılır menü tonu **canlı siteden** alındı
 > (paket sırasıyla `#a51a5f`, `#17224e`, `#8f0a50` diyordu). Site altı ve
 > header canlıya birebir hizalandığı için token'lar da oraya çekildi; koyu
-> lacivert footer şeridi dışında sosyal dairelerde, video bölümü zemininde ve
-> yukarı çık düğmesinin hover'ında da kullanılıyor.
+> lacivert footer şeridi dışında sosyal dairelerde ve yukarı çık düğmesinin
+> hover'ında da kullanılıyor.
 
 Kurallar:
 

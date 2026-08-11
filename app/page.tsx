@@ -172,6 +172,13 @@ export default function Anasayfa() {
           sizes="100vw"
           className="object-cover object-center"
         />
+        {/* Canlıdaki `.feature-bg`: bölümün sağ yarısını kaplayan koyu lacivert
+            katman — form fotoğrafın parlak kısmının üstünde kalmasın diye.
+            Renk `ink-navy` (#021d3a) değil, canlının kendi tonu #07294d. */}
+        <div
+          aria-hidden
+          className="absolute top-0 right-0 h-full w-1/2 bg-[rgb(7_41_77_/_0.9)]"
+        />
         {/* Yükseklik canlının 755px'ine sabit: `cover` kırpması bölüm boyuna
             bağlı, daha alçak bir bölümde bina fotoğrafı yanlardan değil boydan
             kırpılıp farklı kadrajlanıyordu. */}

@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useState } from "react";
 import { KartGorseli } from "@/components/ui/KartGorseli";
-import { AKSAN_METIN } from "@/lib/renk";
 import { tarihiBicimle } from "@/lib/tarih";
 import type { Icerik } from "@/lib/types";
 
@@ -44,7 +43,9 @@ export function IcerikListesi({ icerikler }: { icerikler: Icerik[] }) {
                 </span>
               </span>
               <span
-                className={`mb-2.5 block text-[19px] leading-[1.35] font-extrabold tracking-[-.01em] transition-colors duration-[400ms] ease-linear group-hover:text-amber ${AKSAN_METIN[i.aksan]}`}
+                // Anasayfadaki haber şeridiyle aynı kural: tek renk magenta,
+                // hover'da turuncu.
+                className="mb-2.5 block text-[19px] leading-[1.35] font-extrabold tracking-[-.01em] text-brand transition-colors duration-[400ms] ease-linear group-hover:text-amber"
               >
                 {i.baslik}
               </span>

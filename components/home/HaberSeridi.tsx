@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { KartGorseli } from "@/components/ui/KartGorseli";
-import { AKSAN_METIN } from "@/lib/renk";
 import { tarihiBicimle } from "@/lib/tarih";
 import type { Icerik } from "@/lib/types";
 
@@ -82,7 +81,11 @@ export function HaberSeridi({ icerikler }: { icerikler: Icerik[] }) {
                   </span>
                 </span>
                 <span
-                  className={`mb-2.5 block text-xl leading-[1.35] font-extrabold tracking-[-.01em] transition-colors duration-[400ms] ease-linear group-hover:text-amber ${AKSAN_METIN[h.aksan]}`}
+                  // Başlıklar içeriğin aksan rengini değil tek renk magentayı
+                  // kullanır; hover'da turuncuya döner. İçerik başına renk
+                  // verildiğinde altın aksanlı kartlarda hover farkı
+                  // görünmüyordu — iki ton birbirine fazla yakın.
+                  className="mb-2.5 block text-xl leading-[1.35] font-extrabold tracking-[-.01em] text-brand transition-colors duration-[400ms] ease-linear group-hover:text-amber"
                 >
                   {h.baslik}
                 </span>

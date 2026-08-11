@@ -65,10 +65,13 @@ export function IcerikListesi({ icerikler }: { icerikler: Icerik[] }) {
                 onClick={() => setSayfa(i)}
                 aria-current={aktif ? "page" : undefined}
                 aria-label={`${i + 1}. sayfa`}
-                className={`size-11 cursor-pointer rounded-lg border text-[13px] font-bold transition-colors ${
+                // Tüm sayfa düğmeleri magenta durur, hover'da altına döner.
+                // Bulunulan sayfa koyu magenta (`brand-deep`) ile ayrışır ve
+                // hover tepkisi vermez — tıklanacak bir yer olmadığı belli olsun.
+                className={`size-11 rounded-lg border text-[13px] font-bold transition-colors duration-[400ms] ease-in-out ${
                   aktif
-                    ? "border-brand bg-brand text-white"
-                    : "border-line-soft bg-card text-muted hover:border-brand"
+                    ? "cursor-default border-brand-deep bg-brand-deep text-white"
+                    : "cursor-pointer border-brand bg-brand text-white hover:border-gold hover:bg-gold hover:text-white"
                 }`}
               >
                 {i + 1}
